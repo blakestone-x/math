@@ -1,0 +1,455 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.91in,top=0.97in,bottom=0.94in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,helvet,booktabs,array,graphicx,fancyhdr,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{102E46}
+\definecolor{blue}{HTML}{005E78}
+\definecolor{teal}{HTML}{007166}
+\definecolor{mist}{HTML}{EAF5F3}
+\definecolor{grey}{HTML}{465D6B}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={Cyclic survival and binary mirrors},pdfauthor={Blake Stone, AI-assisted research draft}}
+\renewcommand{\sfdefault}{phv}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{navy} CYCLIC SURVIVAL AND BINARY MIRRORS}
+\fancyhead[R]{\sffamily\footnotesize\color{teal} BLAKE STONE\quad / \quad 1 JAN 2027}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey} Finite combinatorics\quad / \quad Independent analysis of addendum v2.3}
+\fancyfoot[R]{\sffamily\bfseries\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.7pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\heading}[2]{\pdfbookmark[1]{#2}{section\thepage}{\sffamily\bfseries\small\color{teal}#1}\par\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\color{navy}#2\par}\vspace{5pt}}
+\newcommand{\subh}[1]{\par\medskip{\sffamily\bfseries\color{blue}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\bfseries\color{navy}#1}}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{navy}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\tend}{\hfill$\square$}
+\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}\newcommand{\N}{\mathbb{N}}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\setD}{\mathcal D}
+\newcommand{\op}{\operatorname}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\gitdir}{https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/blob/bf1880225beaeed783a319d158c704a8a99c9edd/platonic_mirror_addendum/}
+\newcommand{\paperref}[2]{\href{\gitdir platonic_mirror_bicone_addendum_v2_3.tex\#L#1}{#2}}
+\newcommand{\coderef}[2]{\href{\gitdir platonic_mirror_omni_v2_3.py\#L#1}{#2}}
+\newcommand{\tabstart}{\renewcommand{\arraystretch}{1.15}\small}
+\begin{document}
+\fontsize{11.2}{14.2}\selectfont
+\pdfbookmark[1]{Main result}{start}
+{\sffamily\bfseries\small\color{teal} A CORRECTION AND AN EXTENSION}\par\vspace{5pt}
+{\fontsize{29}{33}\selectfont\bfseries\color{navy}Cyclic survival and binary mirrors\par}
+{\large\color{grey}Exact modular counts, mirror labels and a joint limit law\par}
+\vspace{9pt}
+\lead{Question.} When we rotate the gaps between nonzero digits, how many patterns avoid divisibility at \emph{every} rotation? \paperref{161}{Theorem 2.2} of Logvinovich and Perez [1] gives a count independent of the modulus. That count tests exact cancellation. Divisibility also detects nonzero multiples of the modulus.
+
+\callout{\textbf{Binary case.} If at least one gap is odd, the relevant divisor is 3. For every $k\ge2$ the number of labelled surviving sign patterns is
+\[
+\boxed{\displaystyle S_3(k)=\frac{2^{k-1}+(-1)^k}{3}
+  -\ind{3\mid k}+\ind{2\mid k}\,2^{k/2}.}
+\]
+For $k=7$ this gives 21 of 127 patterns, or three orbits up to rotation. As $k$ increases, the fraction tends to $1/6$.}
+\subh{The objects being counted}
+Given a base $B\ge2$ and positive integer gaps $g_1,\ldots,g_k$, write
+\[
+ N_B(g)=1+\sum_{j=1}^k B^{g_1+\cdots+g_j},\qquad
+ m=\min_i v_2(g_i),\quad F=B^{2^m}+1,\quad e_i=(-1)^{g_i/2^m}.
+\]
+Here $v_2$ counts powers of two. The gap signs are never all positive. Conversely every such sign word occurs, by taking the gaps to be $2^m$ or $2^{m+1}$. Since $B^{2^m}\equiv-1\bmod F$, rotation by $i$ positions gives the signed sum
+\[
+ U_i=1+e_{i+1}+e_{i+1}e_{i+2}+\cdots+e_{i+1}\cdots e_{i+k}
+ \pmod F .
+\]
+Indices wrap around. Define $S_F(k)$ by counting labelled words for which no $U_i$ is divisible by $F$. These are $2^k-1$ candidate patterns, with no weighting by gap length, primality or the number of distinct rotations.
+
+\subh{A counterexample in seven gaps}
+For $B=2$ and $g=(1,1,2,2,2,2,2)$ the signed sums are $6,-4,6,6,6,6,6$. All are nonzero. Six vanish modulo 3. The first integer is $5463=3\cdot1821$. The \coderef{1330}{v2.3 loop} accepts this pattern. For $B=3$, $m=0$, $k=5$, all 31 patterns fail modulo 4, including the five surviving exact cancellation.
+
+The next two pages prove the repair. Pages 4--7 connect it to mirror constraints. Pages 8--12 address the fourteen source items and give reproduction details. Pages 13--14 give the Lean verification scope and prior work. This AI-assisted draft makes no priority claim and has had no external review.
+\newpage
+
+\heading{01 \qquad EXACT ENUMERATION}{A formula for every modulus}
+Let $\setD$ be any nonempty finite set of integers at least 3. Require that no signed sum vanish modulo \emph{any} member. A single $F$ recovers the original question. For a composite $F$, avoiding zero mod $F$ and avoiding all its prime divisors are distinct tests.
+
+\lead{Theorem 1.} For $k\ge2$, $S_{\setD}(k)=E_{\setD}(k)+A_{\setD}(k)$, where
+\[
+ E_{\setD}(k)=
+ \sum_{\substack{1\le j<k\\k-2j\not\equiv\pm1\;(\mathrm{mod}\ f)\ \forall f\in\setD}}
+ \binom{k-1}{j}.
+\]
+Let $f_*$ be the smallest odd member if there is one, and set $n=f_*+1$ in the last case. The other term is
+\[
+ A_{\setD}(k)=
+ \begin{cases}
+ 0 & k\text{ odd},\\
+ 2^{k-1}& k\text{ even, all moduli even},\\
+ \displaystyle 2^{k-1}-\frac n2
+  \sum_{\substack{0\le j\le k\\ k-2j\equiv n\;(\mathrm{mod}\ 2n)}}\binom{k}{j}
+ & k\text{ even, some modulus odd}.
+ \end{cases}
+\]
+
+\subh{Proof by the sign of the full product}
+Set $t_0=1$, $t_{i+1}=t_i e_{i+1}$, $q=t_k=\prod e_i$, and $t_{i+k}=q t_i$. Put
+$W_i=\sum_{j=0}^k t_{i+j}$. Then $U_i=t_iW_i$ as integers, so divisibility is unchanged.
+
+\lead{Positive product.} The $t_i$ have period $k$. With $T=\sum_{i=0}^{k-1}t_i$ we have $W_i=T+t_i$. Both signs occur because the all-positive gap word is excluded. There are $\binom{k-1}{j}$ choices with $j$ negatives in $t_1,\ldots,t_{k-1}$, and $T=k-2j$. Excluding $T\equiv\pm1$ for each modulus proves the first formula.
+
+\lead{Negative product.} Now $W_{i+k}=-W_i$ and $W_{i+1}-W_i=-t_i-t_{i+1}$ is $0$ or $\pm2$. When $k$ is odd, $W_i$ is even and must hit zero. For even $k$ it is odd. Then even moduli impose no condition. If an odd modulus occurs, survival is equivalent to $|W_i|<f_*$ throughout. Indeed, any excursion reaching magnitude $f_*$ must visit $f_*$ or $-f_*$ on its way to the opposite value.
+
+Write $f_*=2h+1$ and $x_i=T/2-\sum_{j<i}t_j$ for $0\le i\le k$, summing from $j=0$. Then $x_k=-x_0$, $x_{i+1}-x_i=-t_i$, and $W_i=x_i+x_{i+1}$. For adjacent integers the bound on their sum is equivalent to both lying in $[-h,h]$. Conversely every such walk to its reflected endpoint recovers the $t_i$ from its steps since $\sum_{i=0}^{k-1}t_i=x_0-x_k=2x_0$. Negating the walk pairs the two first-step choices, so exactly half have $t_0=1$.
+
+\lead{Evaluation.} Let $P$ be the adjacency matrix of the path on $f_*$ vertices and $J$ its reflection. The walk count is $\frac12\op{tr}(JP^k)$. The sine vectors $\sin(\pi rj/n)$, $1\le j,r<n$, have eigenvalues $2\cos(\pi r/n)$ for $P$ and $(-1)^{r+1}$ for $J$, by the addition formula. Thus $A=\frac12\sum_{r=1}^{n-1}(-1)^{r+1}(2\cos(\pi r/n))^k$. The binomial evaluation follows on the next page.
+\newpage
+
+
+\heading{02 \qquad CONSEQUENCES}{Extinction, limits and rotation classes}
+For $\zeta=\exp(\pi i/n)$, expand $\sum_{r=0}^{2n-1}(-1)^r(\zeta^r+\zeta^{-r})^k$. Summing each geometric progression gives $2n\sum_{k-2j\equiv n\bmod 2n}\binom{k}{j}$. On the other hand the terms $r=0,n$ contribute $2^{k+1}$, and pairing the others gives $-4A$. This proves Theorem 1. \tend
+
+\subh{When is the count zero?}
+\lead{Corollary 1.} $S_{\setD}(k)=0$ exactly when $k$ is odd and either $k=3$ or $4\in\setD$.
+For odd $k$, $T$ is odd. When $k=3$ it is $\pm1$, and modulo 4 every odd value is $\pm1$. For all remaining odd cases $k\ge5$, $T=3$ works since $3\pm1$ are 2 and 4. When $k$ is even the alternating walk $0,-1,0,\ldots,0$ works.
+
+\lead{When the original answer works.} Let $S_\infty$ exclude only integer zero. Then $S_\infty=2^k-1$ for even $k$ and $2^{k-1}-1-\binom{k}{(k-1)/2}$ for odd $k$, by the positive-product count and Pascal's rule. Equality $S_{\setD}=S_\infty$ holds precisely when no modulus divides any of $k-1,k-3,\ldots$ down to 1 or 2. In fact each window has both signs, magnitude at most $k-1$, and parity $k+1$. Conversely if a positive listed multiple $d$ exists, take $T=d-1$ in the positive-product class. The two sums $d,d-2$ are nonzero and $d$ fails a modular test.
+
+\subh{The binary example and limiting fractions}
+Modulo 3 the positive-product rule is $T\equiv0$. Among all $2^k$ unrestricted $t$-words a three-term roots-of-unity filter gives $(2^k+2(-1)^k)/3$ with this sum. Halve by global sign and remove the constant word if $3\mid k$. For even $k$ the path on three vertices adds $2^{k/2}$. This gives the formula on page 1.
+\begin{center}\tabstart
+\begin{tabular}{rrrrrr}
+\toprule
+$k$ & $S_\infty$ & $S_3$ & $S_4$ & $S_5$ & Mod 3 orbits\\\midrule
+3&0&0&0&0&0\\5&5&5&0&5&1\\7&28&21&0&28&3\\9&129&84&0&129&10\\
+11&561&341&0&550&31\\19&169765&87381&0&154261&4599\\\bottomrule
+\end{tabular}
+\end{center}
+For fixed odd $F$ the survivor fraction tends to $1/2-1/F$ on both parities. For even $F$ it is 1 at even $k$ and tends to $1/2-2/F$ at odd $k$. Indeed the binomial index $j$ becomes uniform modulo $F/\gcd(2,F)$, by the binomial expansion at roots of unity. Every nonconstant Fourier term decays since $|(1+z)/2|<1$ for $|z|=1$, $z\ne1$. The odd-modulus path eigenvalues have magnitude below 2.
+
+\subh{Counting rotations only once}
+For shift $i$, put $d=\gcd(i,k)$ and $r=k/d$. Fixed words repeat one $d$-block $r$ times. In $E(d)$ replace $d-2j$ by $r(d-2j)$. Add $A(d)$ if $r$ is odd, or $2^{d-1}$ if even. A negative-product block cancels with its next copy, leaving one block or just the endpoint. This also works at $d=1$ with $E(1)=A(1)=0$. Average the fixed counts over $i=0,\ldots,k-1$ by Burnside's lemma.
+\newpage
+
+\heading{03 \qquad UNIFYING THE FINITE TESTS}{One count for rotations and mirrors}
+We adapt the transfer-matrix method [4]. All rotations can be tested at once by keeping the contributions on the two sides of a cut. This works even for noninvertible residues, which matter for binary words modulo 120.
+
+\lead{Theorem 2.} Fix an integer $M\ge2$ and a finite alphabet $\mathcal G$ of allowed gaps. For a word of gaps with letters $x_i=B^{g_i}\bmod M$, define its summary $(p,u,v)$ by
+\[
+ p=\prod_{i=1}^k x_i,\qquad
+ u=\sum_{j=0}^{k-1}\prod_{i=1}^{j}x_i,\qquad
+ v=\sum_{j=0}^{k-1}\prod_{i=k-j+1}^{k}x_i.
+\]
+Empty products are 1. The summary of the empty word is $e=(1,0,0)$. For concatenation,
+\[
+ (p,u,v)*(q,s,t)=(pq,\ u+ps,\ t+qv)\pmod M.
+\]
+This is associative by direct expansion. A letter has summary $(B^g,1,1)$. The original and reversed sums are $p+u$ and $p+v$. In base 2 the two interior-bit complements are $2p-u$ and $2p-v$, since a word and its complement sum to $3p$.
+
+\callout{\textbf{Transfer rule.} Let $H$ be the finite set of summaries generated by the letters and $e$. A state $(l,r)\in H^2$ holds the left and right summaries at a cut. Keep the state if $r*l$ passes the required residue tests. Add a transition for each gap $g$ with summary $x$ whenever
+\[
+ (l,r)\longrightarrow(l*x,r'),\qquad r=x*r'.
+\]
+Weight it by a formal variable $z^g$, adding weights of parallel transitions. Call the resulting matrix $K(z)$. The exact number of length-$k$ words of total gap $a$ passing at every rotation is
+\[
+ [z^a]\sum_{b\in H}\bigl(K(z)^k\bigr)_{(e,b),(b,e)} .
+\]
+Entries with removed endpoints are read as zero. Set $z=1$ to sum over all possible totals $a$.}
+
+\lead{Proof.} A gap word determines the successive prefixes $l$ and suffixes $r$. The rotation at that cut is the suffix followed by the prefix, with summary $r*l$. Conversely, on a labelled path with these endpoints the left summaries are forced forward from $e$, and the right summaries are forced backward from $e$. Hence even when division is impossible there is exactly one path per accepted word. Its weight is $z^{\sum g_i}$. \tend
+
+\subh{Specializations}
+Use the least common multiple of all moduli. For a mirror test only at the initial cut, restrict $b$ in the sum. At fixed $a$ take $\mathcal G=\{1,\ldots,a\}$. The two representatives on page 1 recover the sign problem after excluding the all-positive word. For fixed alphabet and tests the series in $k$ is rational by $(I-yK(z))^{-1}$. Hence the counts at $z=1$ satisfy a constant-coefficient linear recurrence.
+\newpage
+
+\heading{04 \qquad CHARACTER LABELS}{A criterion for every binary weight}
+Write $N=\sum_{j=0}^a b_j2^j$ with $a\ge5$, $b_0=b_a=1$. Let $R$ be its bit reversal and $C(v)=3\cdot2^a-v$. The four words are $N,R,C(N),C(R)$. For an integer coprime to 30 set
+\[
+ \chi(v)=(\chi_8(v),\chi_{12}(v),\chi_5(v)).
+\]
+The signs are positive for $v\equiv\pm1$ modulo $8,12,5$ respectively and negative on the other units of each modulus. Extend each by zero on its nonunits. For primes $>5$ these are the quadratic character labels for $2,3,5$. A composite can have exactly the same labels.
+
+\lead{Theorem 3.} Set $x=2^{-a}N\bmod 5$, $y=2^{-a}R\bmod 5$. Take the quartet and one translate of each word by an odd multiple of 60, with either sign. Together they have all eight labels in $\{\pm1\}^3$ exactly when
+\[
+ \boxed{\quad 3\nmid N,\qquad x,y\in\{1,2\},\qquad
+             a+b_1+b_{a-1}\text{ is odd}.\quad}
+\]
+The original four then give precisely the positive $\chi_8$ face if and only if also $b_1=b_2$ and $b_{a-1}=b_{a-2}$.
+
+\subh{Proof}
+Since $3\cdot2^a$ is divisible by 24, complementation preserves the first two signs. The normalized argument $v/2^a$ modulo 5 goes to $3-v/2^a$. To avoid zeros on both sides it must belong to $\{1,2,4\}$, and the third sign flips precisely for $1,2$. Reversal satisfies $R\equiv(-1)^a N\bmod3$. For odd $v$ coprime to 3, $\chi_{12}(v)$ is the product of the signs for $v\bmod3$ and $v\bmod4$, each positive at 1. Therefore
+\[
+ \chi_{12}(R)/\chi_{12}(N)=(-1)^{a+b_1+b_{a-1}},\qquad
+ \chi_8(N)=(-1)^{b_1+b_2}.
+\]
+The reversed expression for $\chi_8$ uses the two high interior bits. An odd multiple of 60 changes only the first sign. Thus the four original words must supply all four pairs of last coordinates. Each complement pair must split in the last sign and the two pairs must have opposite middle signs. These conditions are sufficient as well. \tend
+
+\subh{The weight-three case is one example}
+With outer gaps at least 3, both first signs are positive. The single interior bit at weight 3 and the two at weight 4 give the restrictions of source items 11--12. Higher weights can also cover the face. For instance
+\[
+ (N,R,C(N),C(R))=(525913,632321,1046951,940543)
+\]
+comes from gaps $(3,1,2,3,1,9)$, so $N$ has weight 7. All four entries are prime by trial division or sieving. Their labels in order are $(+,+,-)$, $(+,-,+)$, $(+,+,+)$ and $(+,-,-)$. The six rotations of the original gap word give residues $1,2,1,2,1,2$ modulo 3.
+
+This single example passes both tests of the next theorem. It also rules out uniqueness of weight 3 if the intended claim concerns existence of a full-face quartet. A statement about \emph{every} quartet of a given weight would require a different argument.
+\newpage
+
+
+\heading{05 \qquad JOINT ENUMERATION}{The cyclic count meets the mirror test}
+Take binary gap words with outer gaps $g_1,g_k\ge3$ and odd total $a$, in a specified class $r\in\{1,3\}$ modulo 4. Count labelled gap vectors modulo 4, once each. For instance choose representatives $3,4,5,6$ for every gap. All allowed lifts of a vector agree on the tests below. The total $a$ varies within its class.
+
+\lead{Theorem 4.} Require $3\nmid N$ at every cyclic rotation. At the initial cut also require that the quartet give the entire positive $\chi_8$ face. Odd $k$ gives no solutions. For $k=2h$ define
+\[
+ L_s(u)=\sum_{\substack{0\le j\le s\\2j-s\equiv u\bmod 5}}\binom{s}{j},\qquad
+ \begin{aligned}
+ U_1&=\{(-2,-2),(-1,1),(1,-1),(2,2)\},\\
+ U_3&=\{(-2,2),(-1,0),(0,1),(1,-1)\}.
+ \end{aligned}
+\]
+Of the $2^{3h-1}$ cyclic survivors in each class $r$, the exact count passing both tests is
+\[
+ \boxed{Q_r(h)=2^{h-1}\!\sum_{(u,v)\in U_r}
+ \big[L_h(u)L_{h-1}(v)+L_{h-1}(u)L_h(v)\big].}
+\]
+\lead{Proof.} Write $P_i=g_1+\dots+g_i$, with $P_0=0$. Then $t_i=(-1)^{P_i}$ and $q=-1$. By Theorem 1 we need even $k$ and a walk on $\{-1,0,1\}$ with first step down and reflected endpoint. From 0 there are $h$ excursions of two steps with the first fixed. From 1 the first and last steps go down with $h-1$ free excursions between. Each case gives $2^{h-1}$ walks. Since $\sum_{i=0}^{k-1}t_i=2x_0$ in the walk notation, the counts of even and odd interior positions are respectively $(h-1,h)$ or $(h,h-1)$.
+
+Lift each interior $P_i$ independently from its parity to one of two classes modulo 4. Fix $P_k\equiv r$. Differencing gives exactly one gap vector per choice, so we have $2^h2^{2h-1}$ survivors. Let $n_j$ count interior positions congruent to $j$ modulo 4 and put $u=n_0-n_2$, $v=n_1-n_3$. Each lift contributes a unit step to one of these two differences, giving the two products of $L$'s above.
+
+Modulo 5 with $d=2^{-r}$, the two normalized words of Theorem 3 are
+\[
+ x=1+d+d(u+2v), \qquad y=1+d+u-2v .
+\]
+The outer gaps force the four relevant boundary bits to zero. Thus only $x,y\in\{1,2\}$ remains to check. Solving these four linear systems over $\F_5$ gives $U_r$. \tend
+
+\callout{\textbf{Existence and frequency.} The first five pairs $(Q_1,Q_3)$ are $(0,2)$, $(0,8)$, $(16,56)$, $(224,400)$ and $(1920,2944)$. All $L_s$ are positive for $s\ge4$ since five successive choices of $j$ cover all residues. Thus weight $w=k+1$ can be any odd $w\ge3$ for $r=3$ and any odd $w\ge7$ for $r=1$. A fifth-root filter gives
+$|2^{-s}L_s(u)-1/5|\le(4/5)\cos(\pi/5)^s$.
+Consequently $Q_r(h)/2^{3h-1}\to\mathbf{4/25}$ exponentially in both classes.}
+\newpage
+
+\heading{06 \qquad A REFINEMENT}{The first reversal occurs at weight 37}
+\lead{Corollary 2.} For $h<18$, $Q_3(h)>Q_1(h)$. From $h=18$ onward, class 1 wins for even $h$ and class 3 wins for odd $h$. The counts never tie.
+
+\lead{Proof.} Set $n=h-1$, $(A,B,C)=(L_n(0),L_n(1),L_n(2))$. Symmetry and a final $\pm1$ step give the update $(A,B,C)\mapsto(2B,A+C,B+C)$ starting from $(1,0,0)$. Substituting in Theorem 4 gives
+\[
+ D_n=\frac{Q_3(h)-Q_1(h)}{2^h}
+     =A^2-AB+AC+2B^2-2BC-C^2 .
+\]
+Let $\phi=(1+\sqrt5)/2$, $u=\phi^{-1}$ and $v=-\phi$. The three eigenvectors of the update give
+\[
+ 5(A,B,C)=2^n(1,1,1)+u^n(2,u,v)+v^n(2,v,u).
+\]
+This follows by checking the initial vector and applying the update. Expanding the quadratic and using $uv=-1$, $u+v=-1$ yields
+\[
+\begin{aligned}
+25D_n={}&(5+2\sqrt5)(2u)^n+(5-2\sqrt5)(2v)^n\\
+        &+\tfrac12(15-7\sqrt5)u^{2n}+\tfrac12(15+7\sqrt5)v^{2n}.
+\end{aligned}
+\]
+For even $n$ the last term outweighs the only negative term. For odd $n\ge17$ divide by $(2\phi)^n$. The two positive terms together are less than
+$10(0.4)^{17}+16(0.81)^{17}<1/2$, whereas the second term is $-(5-2\sqrt5)<-1/2$. For odd $n$ up to 17 the recurrence gives
+\begin{center}\tabstart
+\begin{tabular}{crrrrrrrrr}
+\toprule
+$n$&1&3&5&7&9&11&13&15&17\\\midrule
+$D_n$&2&11&69&440&2723&15677&76296&196859&$-2065195$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $w=2h+1$, the first reversal is at $w=37$. \tend
+
+\subh{A second sampling model}
+\lead{Proposition.} Choose an odd binary integer with top bit $a$ uniformly, so its $a-1$ interior bits are independent fair bits. As $a\to\infty$, the fraction satisfying Theorem 3 tends to $4/75$. Requiring the original quartet to fill the positive face gives $1/75$.
+
+Condition on $b_1,b_2,b_{a-2},b_{a-1}$. Each remaining bit $j$ contributes either zero or
+$((-1)^j,2^{j-a},2^{-j})$ to $(N\bmod3,x,y)$ in $\F_3\times\F_5^2$. Consecutive vectors generate the group. Their last two coordinates have determinant $2^{-a}(2^{-1}-2)\ne0$ modulo 5, and the orders 3 and 5 are coprime. Any nontrivial character thus has a nontrivial value on at least one vector of each pair. Averaging that bit gives magnitude at most $\cos(\pi/15)$. Fourier inversion bounds the error per atom by $(74/75)\cos(\pi/15)^{\lfloor(a-5)/2\rfloor}$. The limiting probability is $(2/3)(2/5)^2(1/2)$, with another factor $1/4$ for the two boundary equalities. \tend
+\newpage
+
+
+\heading{07 \qquad SOURCE ITEMS 1, 2, 7 AND 9}{Weight, cancellation and common divisors}
+\lead{Item 1.} For $P(X)=\sum_{i=0}^a d_iX^i$, reversal gives $B^aP(B^{-1})$ in any residue ring where $B$ is invertible. In binary let $d_3(a,w)$ count odd words of weight $w$ with top bit $a$ divisible by 3. Write $j=w-2$, $T_m(j)=[z^j](1+z+z^2)^m$, taking missing coefficients as zero. The \paperref{132}{coefficient formula} takes the following form.
+\[
+ 3d_3(a,w)-\binom{a-1}{j}=
+ \begin{cases}
+ 2(-1)^jT_m(j)&a=2m+1,\\
+ (-1)^{j+1}\big(T_m(j)-T_m(j-1)\big)&a=2m+2 .
+ \end{cases}
+\]
+Indeed, for a primitive cube root $\omega$ the two nonconstant filter terms are conjugates of $\omega^{1+2^a}\prod_{i=1}^{a-1}(1+z\omega^{2^i})$. Each adjacent pair contributes $1-z+z^2$. The remaining prefactors sum to 2 or $-1-z$, respectively. Complementing the interior bits preserves divisibility and replaces $w$ by $a+3-w$.
+
+\lead{Parity matters for the rate.} At $a=2m+1$, $j=m$ the absolute deviation from $1/3$ is $2T_m(m)/(3\binom{2m}m)\sim(3/4)^m/\sqrt3$. At $a=2m+2$, $j=m$ or $m+1$ it has order $(3/4)^m/m$. For the first estimate use $T_m(m)\sim3^m\sqrt{3/(4\pi m)}$ [2] and Stirling's formula. For the second, $T_m(m)-T_m(m-1)$ is the average of $(1-\cos t)(1+2\cos t)^m$ on $[-\pi,\pi]$. Near zero the first factor is comparable to $t^2$ and the second is bounded above and below by $3^m e^{-cm t^2}$ with different positive constants. Outside any fixed small neighborhood the absolute base is bounded below 3. Integration gives order $3^m/m^{3/2}$.
+
+\lead{Item 2.} The \paperref{165}{all-permutations assertion} survives. With odd $k$ and $s\ge1$ negative gap signs, arrange $k+1$ cumulative signs in $s+1$ alternating nonempty runs starting positive. There are at most $(k+1)/2$ runs of each sign. Assign lengths so each sign has total $(k+1)/2$. The changes recover a permutation of the gap signs. Its sum vanishes exactly, and $N_B>F$ by the positive gaps. The cyclic restriction instead requires Theorem 1.
+
+\lead{Item 7.} For $a=b+c$ define $N_+=2^a+2^b+1$, $N_-=2^{a+1}-2^b-1$ and $R_\pm$ by swapping $b,c$. With $\delta=b-c$, $3\nmid\delta$, the \paperref{435}{positive-pair gcd} is 3 if both gaps are even and 1 otherwise. For example $(4,2)$ gives $81,69$. A common prime forces $x=2^b=2^c$ modulo it, with $x^2+x+1=0$. Except at 3 this makes $x$ have order 3, forcing $3\mid\delta$. At 3 both exponents must be even. A common factor 9 would force $x^2+x+1=0\bmod9$, impossible for $x\equiv1\bmod3$. The symmetric gaps $(r,s,r)$ do give $(1+2^r)(1+2^{r+s})$.
+
+\lead{Item 9.} Let $w(q)$ be the minimum number of ones in a positive binary multiple of $q$. Then $w(2^t-1)=t$. Fold the bit positions modulo $t$ and carry pairs to the next position cyclically. Each carry reduces the token count, preserving positivity and the residue. The final nonempty subset represents a multiple in $[1,2^t-1]$, hence all $t$ positions occur. Thus $w(127)=7$. The \coderef{1673}{return value 5} after testing through weight 4 only guarantees $w\ge5$. Direct checks give $w(31)=5$, $w(89)=4$. Successive prime-to-prime additions of powers of two above 3 alternate exponent parity since the residues switch between 1 and 2 modulo 3.
+\newpage
+
+\heading{08 \qquad SOURCE ITEMS 3 AND 4}{Which mirror pair has more survivors?}
+\subh{Item 3. A diagonal is a finite test}
+On $c=b+d$, call a prime a hit if it divides a member of the given family for \emph{some} $b$ with $b,c\ge1$. This quantifier is essential. For any odd prime $p$ it suffices to try $b=0,\ldots,p-2$ modulo $p-1$ and check
+\[
+ 2^{2b+d}+2^b+1\equiv0\quad\text{or}\quad
+ 2^{2b+d+1}-2^b-1\equiv0 \pmod p,
+\]
+respectively. Negative exponents here mean powers of the inverse of 2. A solution can always be lifted to positive gaps by adding a multiple of $p-1$ to $b$.
+
+For the plus family the primes $3,5,7,11,13,31,41$ have periods dividing 60. Filtering the 60 values of $d$ leaves only 37 and 49. At 61 these are hit by $b=24$ and $35$, respectively. Testing all odd primes through 61 at $d=-743$ gives first hit 61, so the bound is attained. At $d=-23$ the first hit is 59. For the minus family $3,5,7,13$ cover all $d$ modulo 12, and $d=1$ has first hit 13. For either family, checking both $d$ and $-d$ together, at least one is hit by 3 or 5 for each $d\bmod4$. These finite computations reproduce the main \paperref{244}{diagonal bounds}.
+
+\subh{Item 4. The local comparison}
+For $p>3$ prime let $H=\langle2\rangle\subset\F_p^\times$ have order $o$. In coordinates $u=2^c$, $v=2^b$, the forbidden graphs are
+\[
+ v=\sigma(u)=-1/(1+u),\qquad v=\tau(u)=1/(2u-1)=\sigma(-2u).
+\]
+Omit poles. Let $A_\pm$ be each graph's size in $H^2$. Reversal transposes it. Subtracting the two mirror congruences shows that the overlap consists exactly of diagonal fixed points, so
+\[
+ L_\pm=o^2-2A_\pm+f_\pm,\qquad
+ f_+=2\ind{3\mid o},\qquad f_-=1+\ind{2\mid o}.
+\]
+Indeed the fixed-point equations are $u^2+u+1=0$ and $(u-1)(2u+1)=0$. If $o$ is even, multiplication by $-2$ permutes $H$, so $A_+=A_-$ and $L_--L_+=2-2\ind{3\mid o}$.
+
+If $o$ is odd and $H$ has index 2, it is the square subgroup and $-1$ is a nonsquare. Counting $2u-1$ square with $u$ square gives $A_-=(p-3)/4$. Indeed $x^2-y^2=1$ has $p-1$ solutions by $(x-y)(x+y)=1$, two with $y=0$ and none with $x=0$. Each admissible $u$ has four lifts since $2\in H$. Equivalently $A_-$ counts $u\in H$ with $1+u$ square, by setting $u=y^2$. For $A_+$ we need $1+u$ nonsquare since $-1$ is nonsquare, giving $o-A_-=(p+1)/4$. Thus $L_--L_+=3-2\ind{3\mid o}$.
+
+\callout{\textbf{Strict and weak comparisons differ.} For $5\le p<3000$ we find 293 strict minus wins, 110 ties and 25 losses. Moree [3, Thm.\ 2] gives densities $17/24$ for $2\mid o$ and $17/64$ for $6\mid o$. For $d=2,6$ substitute $g=2$, $h=1$, discriminant 8 and correction $17/16$ into $(17/16)d^{-1}\prod_{p\mid d}p^2/(p^2-1)$. All primes in the second set tie. Strict wins therefore have upper density at most $47/64$. The frequency of wins \emph{including} ties is a separate question.}
+\newpage
+
+
+\heading{09 \qquad SOURCE ITEMS 5, 8, 10 AND 13}{What complete residue tables establish}
+For a specified list of primes let a word pass when none of them divides it. For two gaps, count an ordered pair $(b,c)$ when both the word and its reversal pass. The joint column requires both families, hence all four words. For each row $2^M\equiv1$ at every listed prime, so testing each gap from 1 through $M$ is exhaustive. Equivalently use Theorem 2 with two letters and only the initial predicate.
+\begin{center}\tabstart
+\begin{tabular}{rllrrr}
+\toprule
+$M$ & Tested primes & Cells & Plus & Minus & Joint\\\midrule
+12 & 3, 5, 7, 13 & 144 & 30 & 60 & 12\\
+20 & 3, 5, 11, 31, 41 & 400 & 114 & 174 & 42\\
+24 & 3, 5, 7, 13, 17, 241 & 576 & 120 & 218 & 36\\
+36 & 3, 5, 7, 13, 19, 37, 73, 109 & 1296 & 234 & 460 & 78\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Item 5.} Grouping the first row by $\delta=b-c\bmod12$ gives no plus survivor on $\{2,6,10\}$, a minus survivor on every diagonal, and no joint survivor on $\{0,2,3,6,9,10\}$. This reproduces the \paperref{434}{diagonal count}. The separate cubic bound is conditional on the factor congruences. Write $F=2^c$, $Q=2^\delta$, $0\le\delta\le c$. If every prime factor of $R=QF^2+F+1$ is $1\bmod F$, then $R<(F+1)^3$ permits at most two factors with multiplicity. Two such factors $AF+1,BF+1$ would give $A+B=mF+1$, $AB=Q-m$ with $m\ge1$. Since $A+B\le AB+1$, this forces $m(F+1)\le Q\le F$, impossible. Establishing the premise requires a separate argument for the candidate.
+
+\lead{Item 8.} Take three gaps $(r,s,t)$ and the first row's primes. The minus word is
+$2^{r+s+t+1}-2^{r+s}-2^r-1$. Of $12^3$ ordered triples, 69 pass for this word at all three cuts. All gaps must be even. Indeed modulo 3 the three minus values are the negatives of the corresponding plus values. If any gap is odd, Theorem 1 for $k=3$ and $F=3$ eliminates one. At the initial cut the distinct test on all four mirrors gives 144 triples. The only missing total is $7\bmod12$. The \coderef{1608}{source's individual prime examples} require their own certificates.
+
+\lead{Item 10.} Put $o_p=\op{ord}_p(2)$ and $M=\op{lcm}_p o_p$. The map from $\Z/M$ to $\prod_p\Z/o_p$ sending a gap to all its reductions has trivial kernel. Its image occupies $M/\prod_p o_p$ of the product. For the first row and the seven plus primes on page 9 the fractions are $1/24$ and $1/4800$, respectively. Square these for two independent gaps. This explains why multiplying local fractions as if independent can fail. Convergence of a heuristic series does not prove either \coderef{1720}{finiteness conjecture}.
+
+\lead{Item 13.} Lift the 12 joint survivors modulo 12 by adding 0 or 12 independently to each gap. Of the 48 lifts, 241 removes none. At 17, the plus pair always passes and the minus pair loses exactly one lift per starting pair. The 36 ordered survivors split into 12 with total $2\bmod4$ and 24 with total $3\bmod4$. Interchanging gaps has no fixed points here, giving 6 and 12 orbits. Passing these tests alone gives no proof of four simultaneous primes. The \paperref{378}{source table} includes witnesses of several different types.
+\newpage
+
+\setlength{\parskip}{3.5pt}
+\fontsize{10.8}{13.4}\selectfont
+\heading{10 \qquad SOURCE ITEMS 6, 11, 12 AND 14}{Character counts and the 18 examples}
+\lead{Item 6.} The quadratic fields generated by $\sqrt{3d}$ for $d=1,2,5,10$ have conductors $12,24,60,120$ by the quadratic discriminant formula. The characters of page 5 have least common conductor 120. Checking the 32 units modulo 120 gives kernel $\{1,49,71,119\}$, each element squaring to 1. Hence each sign triple occurs on four units. For an odd prime $p$, the index of $\langle2\rangle$ is even exactly when 2 is a square modulo $p$, equivalently $p\equiv\pm1\bmod8$.
+
+\lead{Items 11 and 12.} For two gaps $b,c\ge3$ restrict each pair to numbers coprime to 30. The table gives the componentwise product of the two labels in each pair, and the number of distinct labels in a jointly admissible quartet.
+\begin{center}\tabstart
+\begin{tabular}{rccc}
+\toprule
+$a\bmod4$ & Plus pair & Minus pair & Full quartet\\\midrule
+0 & none & $(+,+,-)$ & none\\
+1 & $(+,-,-)$ & $(+,-,-)$ & none\\
+2 & $(+,+,+)$ & $(+,+,+)$ & 2\\
+3 & $(+,-,-)$ & $(+,-,-)$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+A complete check uses $b,c\in\{3,4,5,6\}$, since exponents repeat modulo 4 at 3 and 5 and the outer bits are fixed. With three gaps and the same outer condition, the analogous $4^3$ cells have 13 admissible quartets, covering at most three labels. Page 5 gives the extension to higher weights. The \paperref{340}{shifted example} with exponents $47,17$ and shift 2 gives three labels by substitution. The two reversed words coincide in label $(+,+,-)$.
+
+\lead{Item 14.} The triple $(\chi_8,\chi_{-3},\chi_5)$ gives all 27 combinations of zeros and signs by the Chinese remainder theorem since the moduli $8,3,5$ are coprime. Here $\chi_{-3}$ is the ordinary sign modulo 3, zero at multiples of 3. For the real-field triple $(\chi_8,\chi_{12},\chi_5)$ the first two coordinates can give $(0,0)$ or either sign followed by any of $0,\pm1$. This gives 21 combinations. With no zeros both triples occupy all eight vertices.
+
+\callout{\textbf{The 18 sets are reproducible.} Start with $(b,c)=(9,10)$ and append four translates by $60j$ for odd $|j|\le2000$. Shifting the two plus entries up and the two minus entries down gives 7 all-prime sets with mean $786432$. Shifting all four by $60j$ gives 11 with mean $786432+30j$. Both shifts cover all eight labels. Only the balanced shift preserves the mean. These sets differ from the 18 residue orbits on page 10.}
+
+For $R=C(N)$ on odd $a$, choose one bit of each interior reflected pair. Counting unordered prime pairs gives 13 at $a=19$ and 21 at $a=21$. The first odd $a$ giving all four edges parallel to the last coordinate is 19. On odd $a$, two elements of $\{1,4\}$ cannot sum to $3\cdot2^a\bmod5$, ruling out a pair with both last signs positive.
+
+Finally $N\mathbin{\oplus} C(N)=2^a-2=3\lfloor2^a/3\rfloor$ for odd $a$. In the source's difference triangle with endpoints 1, $S(n,j)=S(n-1,j-1)-S(n-1,j)$ inside, the interior sum telescopes to zero. Induction gives alternating signs $(-1)^{n+j}$ on nonzero interior entries and $S(n,1)=n\bmod2$. The positive interior sum $P_n$ is half the absolute sum. Taking adjacent differences doubles the interior absolute sum and adds 2 when $n$ is even, since only the left boundary can cancel. Thus $P_2=0$, $P_{n+1}=2P_n+\ind{2\mid n}$, giving $P_n=\lfloor2^{n-1}/3\rfloor$.
+\newpage
+
+\heading{11 \qquad SCOPE AND REPRODUCTION}{Where the fourteen items stand}
+Numbers follow the \coderef{2812}{v2.3 verification index}. Each item links to its source routine. Page numbers refer to this draft.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}\small
+\begin{tabular}{@{}rlr@{}}
+\toprule
+Item & Result of this analysis & Page\\\midrule
+\coderef{1244}{1} & Weight counts hold. The central decay rate depends on parity. & 8\\
+\coderef{1286}{2} & Arbitrary permutations work. Cyclic survival needs a modulus. & 1--3, 8\\
+\coderef{1363}{3} & Periods give sharp first-hit bounds of 61 and 13. & 9\\
+\coderef{1407}{4} & Local comparison holds. Ties rule out 90\% strict dominance. & 9\\
+\coderef{1472}{5} & Diagonal counts hold. The size argument needs a premise. & 10\\
+\coderef{1542}{6} & The conductor calculation and four-element kernel hold. & 11\\
+\coderef{1579}{7} & A common factor of 3 was missed in the positive family. & 8\\
+\coderef{1608}{8} & Three-gap tests give 69 cyclic and 144 quartet survivors. & 10\\
+\coderef{1647}{9} & Parity rule holds. The minimum weight at 127 is 7. & 8\\
+\coderef{1690}{10} & Image fractions hold. The finiteness conjectures remain open here. & 10\\
+\coderef{1727}{11} & The character product table holds in its stated range. & 11\\
+\coderef{1803}{12} & The two low weights differ. Higher weights can fill a face. & 5--7, 11\\
+\coderef{1918}{13} & The lift gives 36 cells and 18 residue orbits. & 10\\
+\coderef{2083}{14} & All 18 small examples check out. The shift determines the mean. & 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Independent finite checks}
+Run \textsf{python3 verify.py} using Python 3.10 or later with assertions enabled. The script uses only the standard library and no source-repository code or data. Compare with \textsf{results.txt}. It exhausts $2\le k\le14$ for 30 single moduli and five sets of moduli, all 455 cases including rotation orbits, plus 48 direct base tests and 120 transfer comparisons. The joint formula is checked by direct enumeration through $k=8$ and by the recurrence through $h=100$. The arbitrary-weight criterion is checked for every endpoint-fixed word with $5\le a\le16$.
+
+The small prime examples use a sieve through $2^{22}$. The Lean development below covers the main finite counting results. Independent certification of the large prime records remains outside this work. The common theorem covers finite residue tests. The two prime-finiteness conjectures would need extra arguments controlling primes as the word length grows.
+
+\subh{Sources and context}
+{\small
+[1] V. Logvinovich and J.-C. Perez, \href{\gitdir platonic_mirror_bicone_addendum_v2_3.pdf}{\emph{Platonic Mirror-Bicone Prime Architectures}}, Addendum v2.3, \paperref{161}{Theorem 2.2} and \coderef{1330}{accompanying program}. GitHub snapshot \textsf{bf1880225bea}. The source numbering and examples are theirs.
+
+[2] S. Wagner, \href{https://arxiv.org/abs/1205.5402}{\emph{Asymptotics of generalised trinomial coefficients}}, arXiv:1205.5402, 2012.
+
+[3] P. Moree, \href{https://arxiv.org/abs/math/0407421}{\emph{On primes $p$ for which $d$ divides $\op{ord}_p(g)$}}, arXiv:math/0407421, Theorem 2.
+
+[4] Wolfram Research, \href{https://mathworld.wolfram.com/Transfer-MatrixMethod.html}{\emph{Transfer-Matrix Method}}, MathWorld. Background on counting walks by matrix powers.
+}
+
+
+
+\newpage
+\heading{12 \qquad FORMAL VERIFICATION}{What the Lean proofs establish}
+\lead{Reproduction.} The companion directory \textsf{lean/} contains Lean 4.24.0 sources and a clean-build driver. From the research directory run \textsf{python3 lean/check.py}. It compiles the sources in a temporary module directory with warnings treated as errors and checks axiom reports for the public results. Only the Lean standard library is required. The machine-checked proofs and the independent Python checks have different scopes.
+
+\subh{From actual rotations to a binomial formula}
+\textsf{Base} proves the gap congruence at every cut and constructs gaps realizing the sign patterns. \textsf{Rotations} and \textsf{Bridge} relate the original prefix sums at every rotation to the cumulative-sign test. The definition of \textsf{Assembly.count} sums the survival indicator over every labelled sign word. The all-positive word contributes zero.
+
+\textsf{Cyclic.survivor\_formula} proves the general single-modulus formula for $k\ge1$, $F\ge3$. \textsf{Multi.survivor\_formula} proves the simultaneous version of Theorem 1. The finite list must be nonempty, and each entry must be at least 3. \textsf{Multi.extinction\_iff} proves the exact zero criterion for $k\ge2$. The binary identity has a separate proof via a three-state walk. \textsf{Cyclic.binary\_limit} gives error less than $1/d$ in the survivor fraction when $d\ge1$ and $k\ge4d+4$.
+
+\callout{\textbf{Alternative proof for the reflected term.} Lean avoids trigonometry. Shift the strip to $0<x<n$, where $n=F+1$. Let $C_k(z)$ count unrestricted $k$-step sign sums congruent to $z$ modulo $2n$. Between $x$ and $y$ the restricted count is $C_k(y-x)-C_k(y+x)$. The two sides agree at time zero, vanish at the walls and satisfy the same nearest-neighbor recursion. For $y=n-x$ sum over $x=0,\ldots,n-1$. For even $k,n$, every unrestricted sum matches exactly one $n-2x$ modulo $2n$, while the subtracted term is independent of $x$. The trace is therefore $2^k-nC_k(n)$. Global negation halves the trace to fix the first step.}
+
+\subh{Transfer, characters and joint enumeration}
+\textsf{MirrorTransfer.coefficient\_exact} counts accepted word-labelled paths at a fixed total using finite sums. \textsf{MirrorCharacters.binary\_criterion} proves Theorem 3 even at $a=3,4$. The finite residue coordinates are invertible by \textsf{Coordinates}. \textsf{MirrorConnection.face\_iff\_gate} identifies the test on actual boundary-restricted words with the normalized residue test. \textsf{Walks} proves the two parity multiplicities. \textsf{MirrorLifts} counts independent lifts in the order of the signs. Its denominator, formulas, comparison and limit theorems use that explicit coordinate model.
+
+\lead{Scope.} These are separate Lean theorems. The manuscript explains how to identify the gap positions with the ordered nonzero bits of an integer and assemble the models. The spectral argument, Burnside formula, other general asymptotics, independent-bit sampling model and individual audit items on pages 8--11 have no blanket Lean certification.
+
+
+\newpage
+\heading{13 \qquad ADDITIONAL RESULTS AND PRIOR WORK}{What may be new}
+\lead{A bounded search.} The search found no direct match for the corrected modular count in the authors' sign coordinates, or for the joint count and its first reversal. The most distinctive candidate contribution is the comparison between the two odd exponent classes after imposing cyclic survival. Historical priority remains unresolved. Full search notes and links are in \textsf{NOVELTY.md}.
+
+\subh{Two computational consequences of the proof}
+The Lean development provides a recurrence for fast evaluation without listing residue words. For either sequence $q=Q_1,Q_3$ and every $h\ge1$,
+\[
+\begin{aligned}
+ q(h+6)={}&8q(h+5)+40q(h+4)-360q(h+3)\\
+           &+160q(h+2)+1408q(h+1)-1024q(h).
+\end{aligned}
+\]
+The initial values at $h=1,\dots,6$ are
+\[
+\begin{array}{c|rrrrrr}
+  Q_1 & 0 & 0 & 16 & 224 & 1920 & 18560\\
+  Q_3 & 2 & 8 & 56 & 400 & 2944 & 22976
+\end{array}
+\]
+For a direct verification, substitute the update on page 7 six times into the two quadratic expressions from Theorem 4 and collect coefficients. This gives an identity in the three initial counts. The files \textsf{Refinement.lean} and \textsf{Limit.lean} also prove the sign comparison and a fully rational error estimate
+\[
+  \left|\frac{Q_r(h)}{2^{3h-1}}-\frac4{25}\right|
+  \le \frac{96}{25}\left(\frac{13}{16}\right)^{h-1}\qquad (h\ge1).
+\]
+One way to obtain this bound is to center each coordinate $L_s(j)$ by taking $5L_s(j)-2^s$. The resulting sequences satisfy $d_{s+2}=d_s-d_{s+1}$, allowing the estimate $|d_s|\le 4(13/8)^s$. Substitution in the products gives the displayed bound. In particular the proportion differs from $4/25$ by less than $1/d$ for every positive integer $d$ when $h\ge20d+1$.
+
+\subh{Established ingredients}
+\lead{Paths.} C. Krattenthaler, \href{https://www.mat.univie.ac.at/~kratt/artikel/encylatt.pdf}{\emph{Lattice Path Enumeration}}, Theorem 10.3.3, treats the classical two-barrier reflection formula. The key step here is reducing the negative-product sector to a trace over reflected endpoints.
+
+\lead{Regular languages.} G. Jir\'askov\'a and A. Okhotin, \href{https://www.numdam.org/item/ITA_2008__42_2_335_0/}{\emph{State complexity of cyclic shift}}, RAIRO 42 (2008), 335--360, discuss closure under cyclic shift. Complementing the cyclic shifts of the rejected words already proves regularity. Page 4 provides the explicit two-sided counting construction.
+
+\lead{Binary weight.} T. Clokie, T. F. Lidbetter, A. Molina Lovett, J. Shallit and L. Witzman, \href{https://arxiv.org/abs/2002.02731}{\emph{Computational Aspects of Sturdy and Flimsy Numbers}}, Corollary 7, already implies $w(2^t-1)=t$. The elementary argument on page 8 corrects the reported value at 127.
+\end{document}

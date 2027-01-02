@@ -44,6 +44,7 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Number theory
 
+- **Cyclic survival of binary gap patterns** (Logvinovich–Perez, v2.3). With at least one odd gap, 21 of 127 seven-gap patterns survive every rotation modulo 3. The limiting fraction is 1/6. [Paper](Number-Theory/Cyclic-Survival-20270101/Cyclic-Survival.pdf) · [Lean (scope and checks)](Number-Theory/Cyclic-Survival-20270101/README.md#lean-verification)
 - **Signed sums of reciprocal powers** (Erdős–Graham). Exact criterion for every integer power r ≥ 2 and every starting point M. Extends Larsen's solution of the square case. [Paper](Number-Theory/ErdosGrahamLarsen-ReciprocalPowersSignedZeroSums-ExactAllIntegerPowerTailThreshold-318-20270102/paper.pdf)
 - **Prime-square remainders, Erdős #676** (1979). Sharp frequency of large normalized remainders, including the maximal value 3/2. [Paper](Number-Theory/ErdosHoweHuffmanKohlmeyerKruer-PrimeSquareRemainders-SharpFullFixedThresholdTailExponent-ExactMaximalRemainder-676-20270101/paper.pdf)
 - **Prime residue multicovering, Erdős #689** (1979). The covering multiplicity is at most (1/log 2 + o(1)) log log log log N. Whether it tends to infinity is still open. [Paper](Number-Theory/ErdosGreen-PrimeResidueMulticovering-FourthLogUpper-StratifiedOneHitSieve-689-20270101/paper.pdf)

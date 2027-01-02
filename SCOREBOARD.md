@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**1 January 2027 · [Cyclic survival and binary mirrors](Number-Theory/Cyclic-Survival-20270101/README.md).** Lean 4.24 checks the simultaneous modular count, the extinction criterion, the 1/6 binary limit and the residue-coordinate comparison at weight 37. [Axiom report](Number-Theory/Cyclic-Survival-20270101/lean-results.txt) covers 31 declarations across a 22-module build. Historical totals unchanged.
+
 
 ## Kelvin lane snapshot — January 1, 2027, 23:46 UTC
 
