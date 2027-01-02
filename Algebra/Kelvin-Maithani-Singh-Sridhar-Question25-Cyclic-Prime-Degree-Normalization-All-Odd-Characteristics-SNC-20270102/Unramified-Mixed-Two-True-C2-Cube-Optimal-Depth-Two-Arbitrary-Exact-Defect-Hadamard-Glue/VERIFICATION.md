@@ -8,3 +8,10 @@
 - Reproducible finite diagnostic `python check.py`: PASS Fano B², rational inverse, 128 integer exponent profiles, six-row rank and exact nullspace, 4/2 moment lift. Diagnostic is not a substitute for the universal proof.
 - Internally audited prose proof, not Lean formalization. External priority and expert review provisional.
 
+
+### January 2 same-package extension
+
+- Exact 4,770-byte independent étale factors argument received independent Odd and Binary mathematical PASS, then integrated into the original source as the final section and reflected in its abstract/scope. Checks include prime distinctness in global UFD despite local units, true cyclic cyclotomic descent, derivative and closed-fibre tests for finite étaleness, invariant power basis, disjointness of generic fields, normality of étale base change, exact C-module direct sum, and unchanged dimension/depth. No claim of arbitrary cyclic prime-power additions or finite-residue scalar construction.
+- Current target source and original metadata/checker were fetched and matched their 59b2297936057a972a2bc72e984b2b9e1e194973 blobs. Prior search refreshed Jan 2: rolling Oct 4 – Jan 2 and older searches for arbitrary elementary abelian rank, fixed Galois group, unramified mixed-characteristic normalization/defect and finite étale base change. Primary sources include Katz–Sridhar arXiv:2403.04972, MSS arXiv:2511.19800, Sridhar J. Algebra (2021), and Stacks tags 00U0, 00U2 and 03PA; classical finite étale operations credited. No exact overlap identified; external priority provisional.
+- Amended 33,521-byte TeX source compiled twice, final 10-page PDF; no final warnings or boxes. Original finite check is unchanged and is not a verification of the new universal transfer.
+- Final integration fidelity: two independent reviewers (source independent and coupled raw K0) checked the exact 33,521-byte source. Both returned FULL PASS on the entire added higher-rank transfer and its compatibility with the existing proof. Lead checked exact source and final visual PDF. Original checker rerun passed; no additional computational or Lean claim for the extension.
