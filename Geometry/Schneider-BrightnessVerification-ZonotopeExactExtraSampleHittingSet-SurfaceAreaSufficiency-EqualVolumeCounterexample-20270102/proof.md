@@ -1,0 +1,115 @@
+# Exact extra samples for Schneider brightness verification, and why surface area succeeds where volume can fail
+
+2 January 2027. Audited companion to the cap-zonoid classification.
+
+## 1. Problem and results
+
+For a convex body K⊂R^d let its brightness be b_K(u)=V_{d−1}(K|u⊥), for unit directions u, and let its projection body A=ΠK have support h_A=b_K on the sphere (positively homogeneous extension understood). By Cauchy's projection formula,
+ h_A(u)=(1/2)∫ |u·a| S_{d−1}(K,da).
+For a centered symmetric K the generating support E_A is the support of its area measure. Schneider [S] proves that a centered symmetric K can be verified among centered symmetric bodies by brightness on the union of equators a⊥, a∈E_A, plus certain additional dual-cone directions; if K is a polytope these are finitely many great subspheres plus finitely many individual directions. Our separate cap-body classification [C] gives an exact linear parametrization of all centered zonoid partners whose projection supports agree on these equators. We now calculate exactly how many additional pointwise brightness samples are needed for a fixed zonotope A, and give a scalar alternative with an explicit obstruction to replacing it by volume.
+
+**Theorem 1 (exact finite extra-sample optimization).** Let K be centered symmetric, d≥3, with zonotope projection body A. Fix all brightness data on the equators of its generating directions. Form the finite candidate generating lines and linear projected-measure equation matrix M of [C, Theorem 2]. Write s₀ for the original nonnegative generator coefficient vector, with zeros on new candidate lines, and define the polyhedral cone
+ D={δ: Mδ=0, δ_j≥0 whenever (s₀)_j=0}.
+If D={0}, the equator data alone verify K. Otherwise let R be the finite set of its extreme rays. For each ray select any nonzero representative δ. In each chamber C of the finite generator hyperplane arrangement of A, mark the ray δ if
+   g_δ(u)=−Σ_j δ_j |b_j·u|>0
+at one (equivalently every) u in that chamber. Then the least number of additional distinct brightness directions, chosen depending on K, for exact verification among centered symmetric convex bodies is exactly the minimum number of chambers hitting every ray of R. Antipodal chambers give identical marks and are identified. A direction lying on the original union of equators marks none. The minimum is at most dim D, and is computable by finite linear algebra followed by a finite hitting-set problem. For every four-generator general-position A in dimension3 this exact minimum is one; for the verified no-partner subclasses of [C] it is zero. We do not assert polynomial time in the number of rays or an a priori universal sharp formula in the generator count.
+
+**Theorem 2 (surface area sufficiency and volume insufficiency).** For any centered symmetric full-dimensional K in d≥3, its equator brightness data as above, together with the condition that a competitor L has surface area at least S(K), verify K among all centered symmetric L. Among arbitrary full-dimensional L, add also the condition |L|≥|K|; then L is a translate of K. The surface-area assertion is an elementary consequence of the nesting step already in Schneider's original proof and is not claimed as a new ingredient of that proof. In contrast, the condition |L|=|K| alone in addition to equator brightness data does not suffice even for explicit centered symmetric polytopes in dimension3: a truncated octahedron distinct from the standard octahedron below has exactly the same equatorial brightness and same volume. This obstruction is the new specific contribution of the scalar comparison.
+
+## 2. Historical and exact cap-pair input
+
+Schneider, author PDF [S], printed pp.2–4, proves from equator data alone that ΠL⊂ΠK and then that ΠK is a cap body of ΠL, before the final extra direction step removes the cap apices. Both ingredients are credited. The separate companion [C] supplies the converse and the precise positive measure and finite coefficient characterization: for centered full-dimensional zonoids A,B, equatorial equality h_A=h_B on every a⊥ with a∈E_A holds iff A is a cap body of B. If A=Σ t_i[−a_i,a_i] is a zonotope d≥3, every such B must be a zonotope on the finite candidate lines in ⋂_i ⋃_j span(a_i,a_j), and all solutions are precisely nonnegative spanning coefficient vectors s with Ms=Ms₀, where M records projected segment length totals on each projected line for each a_i. We rely on this exact proved finite description; we do not rederive its entire algebraic elimination.
+
+By the classical Minkowski existence and uniqueness theorem, every centered full-dimensional zonoid is the projection body of a unique centered symmetric convex body: double the even generating measure to obtain the surface area measure, which has zero first moment and is not concentrated on any equator by the spanning assumption. Uniqueness up to translation fixes the center. The map K↦ΠK is thus one-to-one on this class. This permits treating verification of K and of A=ΠK equivalently.
+
+## 3. The finite cone and exact hitting-set formula
+
+Use the candidate line representatives b_j of [C]. For a coefficient vector s let h_s(u)=Σ_j s_j|b_j·u|, interpreted as a support function when s≥0 and as a linear combination for signed increments. Original s₀ has positive coefficients on exactly the original distinct generator lines, and zeros on the rest.
+
+Every admissible full-dimensional competitor has s≥0, Ms=Ms₀, hence δ=s−s₀ lies in D. Conversely for any δ∈D, for all sufficiently small t>0 the vector s₀+tδ remains nonnegative, and every originally positive coefficient remains positive. Thus its positive generators span, the equations remain satisfied, and it is an actual full-dimensional cap partner; by Minkowski existence it is an actual centered symmetric body competitor. Consequently for every δ∈D and every u, g_δ(u)≥0: this follows from h_{s₀+tδ}≤h_A, the equatorial nesting, divided by t. Also a nonzero δ cannot have g_δ identically zero, because the distinct candidate generator lines define linearly independent signed generating measures under the unique even cosine transform. Alternatively compare the valid small perturbation support to A and use ordinary generating measure uniqueness.
+
+The cone D is closed polyhedral, defined by finitely many linear equations and coordinate inequalities. It is pointed: if δ and −δ both belong to D then both g_δ and −g_δ are nonnegative, so identically zero, implying δ=0. Every nonzero pointed polyhedral cone in its linear span is the conical hull of finitely many extreme rays (standard finite-dimensional polyhedral cone theorem). Fix one nonzero representative for each ray. Any δ∈D is a nonnegative combination of these representatives.
+
+The original equator hyperplanes form a finite central hyperplane arrangement. On each open chamber C, all generator signs of A are constant and A has a unique exposed vertex p_C independent of direction. For any actual small perturbation B≔Z(s₀+tδ)⊂A, there are exactly two options: if p_C∈B, then h_B=h_A on the entire chamber; if p_C∉B, then every u∈C has strict h_B(u)<h_A(u), since compact B⊂A would otherwise contain a maximizer of u and A's maximizer is uniquely p_C. Thus for each ray, its nonnegative g_δ is identically zero or strictly positive on each whole chamber. On the union of original equators all these functions vanish because Mδ=0 and the projection equalities apply. Every nonzero ray has positive gap somewhere, necessarily in a chamber. Evenness means C and −C have identical marks.
+
+Now select extra brightness directions u₁,…,u_k. A competitor s matches those samples iff g_{s−s₀}(u_i)=0 for all i. If each extreme ray has at least one strictly positive mark among these directions, any nonnegative combination giving all zero evaluations must have every coefficient zero, since all terms are nonnegative. Then s=s₀, A=B and K=L. Conversely if some extreme ray δ has all zero evaluations, the valid small perturbation s₀+tδ gives an actual nonidentical full-dimensional centered competitor matching all original and extra samples, by §2. Therefore verification holds exactly when every ray is hit by at least one sample. Each sample off the arrangement belongs to exactly one chamber (antipodal directions identified); ray marks depend only on this chamber. This proves the exact minimum hitting-set formula, with no restriction to pre-chosen directions within a chamber.
+
+For the dimension bound, start with D and, while a nonzero face remains, choose any nonzero ray in that face and a direction where it has positive evaluation. Intersect the face with the zero set of that nonnegative linear functional. This gives a proper face of strictly smaller dimension, because some point has positive evaluation while zero belongs to it. After at most dim D steps the remaining face is {0}. Each chosen sample is an additional valid direction, necessarily not a previously sampled direction since those evaluations were zero on the remaining face. This gives the upper bound.
+
+All ingredients of the fixed finite instance are explicit: enumerate the finitely many projected candidate lines and length coefficients, form M, enumerate extreme rays of a polyhedral cone and chambers of a finite arrangement, evaluate g at one interior representative per chamber, then solve a finite minimum hitting-set problem. The dimension bound can avoid exhaustive minimum optimization if any verifying set is sufficient. This is not an efficiency claim for enumerating all rays/chambers in variable dimension.
+
+In d=3 with four general-position original generators [C, Theorem3] says the complete feasible coefficient family contains the interval B_c for 0≤c≤min_i t_i, where
+ B_c=Σ (t_i−c)[−a_i,a_i]+cΣ_{3 partitions}[−(a_i+a_j),a_i+a_j]
+and a₁+⋯+a₄=0. This means D is exactly its one-dimensional nonzero ray (every direction in D is locally realizable, so no other directions). Hence precisely one additional sample is necessary and sufficient. A cap-free zonotope (e.g. the generic d≥4 sets or odd d3 sets of [C]) has D={0} and needs none. These statements are exact given the stipulated full equatorial data, not claims about the minimum total number of all brightness directions without that prior data.
+
+## 4. Surface area is a sufficient additional scalar
+
+This part follows directly from Schneider's original nesting step and Cauchy's formula, and we record it with that scope rather than as new proof of nesting. Let K centered symmetric, L arbitrary, with equator brightness data agreeing on E_A as in §1. Then B=ΠL⊂ΠK=A: Schneider's nested projection-body argument applies to this pair as well by replacing L with its origin-centered Blaschke symmetral (whose area measure is the average of S(L) and its reflection, its projection body unchanged, and total surface area unchanged), or directly by the chamber nesting proof [C, §3] for centered zonoids. Both projection bodies are centered zonoids even if L is not symmetric.
+
+Integrate the nonnegative function h_A−h_B over the unit sphere using nonnormalized surface measure. Fubini in Cauchy's formula gives
+ ∫ h_{ΠC}(u)du = κ_{d−1} S(C)
+for every convex body C, since ∫ |u·a|du=2κ_{d−1} for each unit a. Thus S(L)≤S(K). If S(L)≥S(K), equality of integrals and continuity force h_A=h_B everywhere. For centered symmetric K,L, the classical Aleksandrov projection theorem gives L=K. This includes an equality-only surface area measurement as a special case.
+
+For arbitrary L, equality of projection bodies means equality of even parts of their surface area measures by injectivity of the even cosine transform; K is symmetric, so its area measure is even. Because h_K is even,
+ ∫ h_K dS_{d−1}(L)=∫ h_K dS_{d−1}(K)=d|K|.
+The mixed-volume formula gives V(L[d−1],K)=|K|. Minkowski's first inequality then yields
+ |K|≥|L|^{(d−1)/d}|K|^{1/d},
+so |L|≤|K|. If the additional volume condition |L|≥|K| is met, equality in the same inequality implies L and K are homothetic, with equal volume hence translates. This uses the standard homothety equality for full-dimensional bodies and avoids assuming symmetry of L. Without the extra volume condition the odd part of its area measure is invisible and uniqueness generally fails even with full brightness.
+
+## 5. Exact equal-volume obstruction from the four-generator cap family
+
+We show explicitly why a volume equality alone cannot replace surface area in §4, even when both bodies centered symmetric. In R³, set
+ K₀={x: |x₁|+|x₂|+|x₃|≤1}.
+Its eight triangular facets have outward normals a_i/√3 and their negatives, with four signed representatives
+ a₁=(1,1,1), a₂=(1,−1,−1), a₃=(−1,1,−1), a₄=(−1,−1,1).
+They sum to zero and any triple is independent. Each facet has area √3/2, since for example the vertices e₁,e₂,e₃ form an equilateral triangle of side √2. By Cauchy's formula, opposite facets' combined contribution to brightness is that facet area times |u·a_i|/√3, giving
+ h_{ΠK₀}(u)=(1/2)Σ_i|u·a_i|.
+The four directions produce the rhombic dodecahedron projection body.
+
+For s∈[0,1/3], set
+ x=√s, b=√(1+s), a=b−x,
+ K_s={y: |y_i|≤a (i=1,2,3), |y₁|+|y₂|+|y₃|≤b}.
+The symbol x above is a scalar, separate from coordinates y. We have b≥a>0 and b≤2a exactly on s≤1/3: b≤2(b−√s) iff 4s≤1+s. These are centered symmetric polytopes, with K_s distinct from K₀ for s>0, since a<1 and b>1.
+
+Its six axis facets have area 2x²=2s: at y₁=a the cross-section in the other coordinates is |y₂|+|y₃|≤b−a=x≤a, a diamond, and similarly for all signs. At s=0 these facets degenerate to points and have zero area. Each of the eight diagonal facets is the triangle in one octant y₁+y₂+y₃=b truncated by y_i≤a. Its original area √3 b²/2 has three corner triangles removed, each of area √3 (b−a)²/2; their interiors are disjoint because b≤2a. Thus the remaining diagonal facet area equals √3(b²−3x²)/2=√3(1/2−s), positive throughout s≤1/3. Applying Cauchy's formula gives exactly
+ h_{ΠK_s}(u)=(1/2−s)Σ_i|u·a_i|+2s(|u₁|+|u₂|+|u₃|).
+The three new generator lines in the four-generator cap classification are the pair sums a₁+a_j, equal to 2e_i in some order. Thus this is precisely B_s from [C], with original t_i=1/2. In particular its brightness equals that of K₀ on all four equators a_i⊥. This equality can also be checked directly: on a_i⊥ the three projected pair sums are the three projected surviving original vectors up to sign, so Σ|u·a_j|=2Σ|u_i| for such u.
+
+The volume of the full octahedron with radius b is 4b³/3 (eight standard simplices in its octants). For b≤2a the six corner cuts |y_i|>a have disjoint interiors, each with cross-sectional diamond area 2(b−t)² at coordinate t∈[a,b], hence each volume 2(b−a)³/3. Therefore
+ |K_s|=(4/3)[(1+s)^{3/2}−3s^{3/2}].
+Its bracket starts at1, has derivative (3/2)√(1+s)−(9/2)√s, strictly positive for s<1/8, negative after; at s=1/3 it equals 5/(3√3)<1. Hence exactly one nonzero s∈(1/8,1/3) in this phase has |K_s|=4/3=|K₀|. An explicit formula is s=x² with x the positive solution of
+ 2√2 x²+√3 x−√3=0.
+Indeed for nonzero x∈(0,1), the equation (1+x²)^{3/2}−3x³=1, after squaring the positive sides, is
+ x²[3−6x+3x²−8x⁴]=0,
+equivalently 3(1−x)²=8x⁴; since x<1 its positive square root gives the specified quadratic. Conversely reversing these steps is valid because all squared quantities are positive. The monotonic argument places the unique positive root in the indicated range. Thus this is an exact algebraic counterexample, not numerical optimization.
+
+For this nonidentical pair all equatorial brightness data of K₀ and the scalar volume agree. Surface areas do not: S(K_s)=8√3(1/2−s)+6(2s)=4√3+(12−8√3)s<4√3=S(K₀) for s>0, in agreement with §4. One additional suitable brightness direction, or the surface area lower bound alone, would verify this K₀; volume equality alone cannot. We do not claim this failure for all targets.
+
+## 6. References and precise scope
+
+[S] Rolf Schneider, *Verification of polytopes by brightness functions*, author PDF https://home.mathematik.uni-freiburg.de/rschnei/Verification.pdf , pp.2–4. We credit the equatorial nesting, cap reduction and finite extra sample theorem exactly; no claim to first polytope verification.
+
+[C] B. Stone, *Schneider's cap-body pairs of zonoids: exact generator-projection characterization and finite zonotope classification*, separate audited January 2, 2027 companion, immutable https://github.com/blakestone-x/math/blob/d492ceb845baa3ca06cccd4935a0cfabcdf62529/Geometry/Schneider-ZonoidCapBodyPairs-ExactGeneratorProjectionCharacterization-FiniteZonotopeClassification-20270102/proof.md (proof blob d1bc40bd4ecaaf309425111841b3bf3c1a9b06b5). It explicitly credits sufficiency of the equator-to-cap implication already in [S]. Its finite generator reduction and exact four-generator family are the inputs here.
+
+Classical Cauchy area formula, Minkowski existence/uniqueness and first inequality, Aleksandrov projection theorem, and finite-dimensional polyhedral cone extreme-ray theorem are used as stated. The novel scope sought here is exact extra brightness count as a finite hitting-set invariant after the already stipulated equatorial data, and the explicit scalar equal-volume obstruction. The scalar surface-area sufficiency is a simple corollary of classical nesting, not claimed new in isolation. No finite total-direction verification for arbitrary smooth targets or general global brightness inverse stability is claimed.
+
+Independent audit and scoped prior receipts are recorded at the end.
+
+## 7. Nonpolytopes require zero additional brightness samples
+
+The upgraded cap classification [C, §10] proves that every proper cap pair of full-dimensional zonoids in d≥3 necessarily consists of zonotopes. This yields a further direct consequence. Let K be any full-dimensional centered symmetric convex body that is not a polytope. Its projection body ΠK is not a zonotope: the even generating measure is half its surface area measure; finite generating support would mean finite surface area support, which by the Minkowski existence and uniqueness theorem is the area measure of a polytope and determines K up to translation. If a centered symmetric L agrees in brightness on all generator equators of ΠK, Schneider's classical equator-to-cap implication gives ΠK as a cap body of ΠL. The new finiteness theorem rules out a proper pair, hence ΠK=ΠL and L=K. Thus the original equatorial data alone already verify every nonpolytope, with no extra individual brightness sample. Combined with §3 (the polytope case), the exact minimum number of additional samples under this data convention is characterized for every full-dimensional centered symmetric K in d≥3: zero for nonpolytopes and the explicit finite hitting-set invariant for polytopes. This reduction is a direct consequence of the new cap finiteness theorem, not a blanket assertion that finitely many total directions verify every K.
+
+## 8. Exact competitor class when symmetry of the original convex bodies is not imposed
+
+The projection-body classification also describes all ambiguity even for arbitrary translated, not necessarily centrally symmetric full-dimensional convex bodies K and L. Fix equatorial brightness data at all generator normals of A=ΠK, as before; A is centered regardless of K. A positive surface area measure of any convex body has zero first moment and its even part generates its projection body by Cauchy's formula. If K is not a polytope, A is not a zonotope: finite support of its generating measure would imply finite support of the even part of S(K), and hence of S(K) itself by positivity, so K would be a polytope by the classical Minkowski theorem. Equator data force A to be a cap body of B=ΠL, and full finiteness [C, §10] therefore forces B=A. The possible L up to translation are precisely all positive finite area measures σ with prescribed even part equal to the even part of S(K) and zero first moment. They span by the fixed even part's span, so the Minkowski existence and uniqueness theorem gives every such L and no others. This is not a claim that L itself is uniquely determined without symmetry; the odd area mass can vary.
+
+If K is a polytope, A is a zonotope and every possible B=ΠL must be a zonotope by [C], with generator coefficient vector from its finite linear system. Hence L itself is a polytope, again because its nonnegative area measure with even part finite must be finitely supported. More explicitly, for each candidate unoriented generator line choose unit representative u_j. If B's support coefficient relative to this unit direction is w_j≥0 (in the prior coordinates w_j=s_j|b_j|), split a total area 2w_j into two arbitrary nonnegative values σ_j^+,σ_j^− with
+   σ_j^+ + σ_j^− = 2w_j,    Σ_j (σ_j^+−σ_j^−)u_j=0.
+The first equation gives h_B=(1/2)Σ_j(σ_j^++σ_j^−)|u_j·v| by Cauchy's formula, the second is the requisite first-moment balance. Every full-span nonnegative solution gives an actual polytope L up to translation by Minkowski existence, and conversely every L with the specified equator brightness arises this way. Thus there is a finite linear parametrization of all competing arbitrary polytopes up to translation, including their possibly nonzero odd area part. The symmetric subclass is exactly σ_j^+=σ_j^− and is the one for which §§1–7 give exact sample verification. These are direct consequences of the finite cap classification and the classical area-measure correspondence.
+
+Immutable cap parent [C]: https://github.com/blakestone-x/math/blob/d492ceb845baa3ca06cccd4935a0cfabcdf62529/Geometry/Schneider-ZonoidCapBodyPairs-ExactGeneratorProjectionCharacterization-FiniteZonotopeClassification-20270102/proof.md (blob d1bc40bd4ecaaf309425111841b3bf3c1a9b06b5). The parent proves all proper pairs zonotopal and credits original Schneider equatorial sufficiency. The exact companion scope is additional brightness sample optimization and the scalar equal-volume counterexample; direct consequences of [C] are not independent first cap claims.
+
+
+## Verification receipt
+
+Root parent cap theorem is independently audited and published at the immutable pin above. The new brightness baseline was cold-reconstructed by discovery, combinatorics, and prior (all HARD, 17,672 bytes); discovery independently reconstructed §§7–8 (22,216-byte mathematical version) with no gap. Prior exact direct and Hexagon search and native dual AIRR/WRS registry screening through 15:19 UTC were scoped GREEN: the nearest fixed-radius/zonotope studies did not give this minimum sampling/hitting invariant or equal-volume counterexample. The final nonpolytope and nonsymmetric competitor results are explicitly consequences of the actual published cap theorem.Root independently cold-reconstructed the complete 22,937-byte mathematical version, including chamber-constant ray marks, dimension bound, scalar mixed-volume equality, truncated-octahedron area/volume arithmetic and arbitrary positive area splits: HARD, no gap. All further changes are bibliographic verification receipts only.
