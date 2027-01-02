@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\R}{\mathbb R}
+\title{Exact width staircases and non-dyadic growth exponents\\in Burer--Monteiro semidefinite factorizations}
+\author{Kelvin Research}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+The singularity degree of a semidefinite program gives a dyadic growth guarantee for its overparameterized Burer--Monteiro augmented Lagrangian, but need not determine the exact exponent. We construct two families with primal and dual Slater conditions, attained strong duality, and unique optimal matrix of arbitrary prescribed rank. In the first family, the exact augmented-Lagrangian exponent obeys a simple width-dependent reset recurrence; this realizes arbitrary finite nondecreasing dyadic staircases and an exponentially large separation from the exact feasible-objective exponent. The second family exhibits exact non-dyadic exponents for every factor width: at singularity degree $m\ge2$, the feasible-objective exponent is $2m$, and the objective plus a residual penalty of power $s>0$ has exact sharp exponent $\max\{2m,2s(m-1)\}$. In particular the augmented-Lagrangian exponent is $4(m-1)$, which is not necessarily a power of two. Both results are exact local statements with matching explicit curves, not algorithmic convergence-rate claims.
+\end{abstract}
+\section{Introduction and notation}
+Ding \cite{Ding}, Section 4.4, exhibits rank-dependent growth examples for Burer--Monteiro factorizations of semidefinite programs, and distinguishes a guaranteed exponent from its sharp value. In particular, Proposition 22 gives examples of every singularity degree $d\ge3$ with exact augmented-Lagrangian growth exponent $2^{d-1}$ at width two and $2^d$ at all larger widths. Here we construct general width-dependent staircases, and a different family with genuinely non-dyadic exact growth. Classical facial-reduction geometry and error bounds \cite{Sturm,SWW,DW}, together with Ding's examples and general degree-based guarantee, are important antecedents.
+
+We use a factor $Y$ with rows in $\R^p$, so $X=YY^\top$. All the equations below are linear constraints on $X$ and do not depend on $p$. Thus each family defines an SDP before choosing factor width. Write $g(Y)$ for its equality residual vector, with any fixed Euclidean normalization, and $f(Y)$ for its objective. For an optimal dual slack $Z_*$ and penalty parameter $\rho>0$, use the nonnegative augmented-Lagrangian gap
+\[
+ \Phi_\rho(Y)=\langle Z_*,YY^\top\rangle+\frac{\rho}{2}\|g(Y)\|^2 .
+\]
+For these families the optimal value is zero. A sharp exponent $a$ means a local bound $R(Y)\ge c\dist(Y,\mathcal Y_*)^a$ and failure for every smaller exponent, where $\mathcal Y_*$ is the optimal factor set. For feasible-objective growth we restrict the bound and its sharpness to $g=0$.
+
+Both constructions have $r\ge1$ anchor rows $q_1,\ldots,q_r$ constrained to have Gram matrix $I_r$. The unique optimal SDP matrix is identity on the anchor block and zero elsewhere. Its factor set consists of orthonormal anchor frames and zero nonanchor rows. Near any such frame, the distance to the factor set is at least the norm of any nonanchor row, and at most the sum of their norms plus
+$O(\|QQ^\top-I_r\|)$, where $Q$ is the anchor row matrix. Indeed $(QQ^\top)^{-1/2}Q$ is an orthonormal row frame and differs from $Q$ by that amount locally. This observation also holds when $p=r$.
+
+\section{Width thresholds and exact exponent staircases}
+Fix $d\ge2$ and positive integers $k_1,\ldots,k_d$. For each $j$, introduce a connector row $y_j$ and witness rows $w_{j1},\ldots,w_{jk_j}$. Consider the SDP with objective and constraints in factor notation
+\begin{align}
+ f(Y)&=\|y_1\|^2,\\
+ \langle q_i,q_l\rangle&=\delta_{il},\\
+ \langle w_{ja},q_i\rangle&=0,\\
+ \langle w_{ja},w_{jb}\rangle&=\delta_{ab}\|y_j\|^2,\\
+ \|y_{j+1}\|^2&=\langle y_j,q_1\rangle,\quad 1\le j<d.
+ \label{chain}
+\end{align}
+Index $j$ and its connector and witnesses together constitute group $j$. At a factor width $p\ge r$, call a group enabled if $k_j\le p-r$, and disabled otherwise.
+
+\begin{theorem}\label{width}
+The SDP has primal and dual Slater conditions, attained strong duality, unique rank-$r$ optimum, and optimal-system singularity degree $d$. The maximum-rank optimal dual slack has rank $k_1+1$, is positive definite on group one, and vanishes on all other groups and anchors.
+
+For every $p\ge r$ and $\rho>0$, let
+\[
+ h_1=1,\qquad
+ h_j=\begin{cases}
+     h_{j-1}+1,&\text{group }j\text{ enabled},\\
+     2,&\text{group }j\text{ disabled},
+ \end{cases}\quad (2\le j\le d),\qquad H=\max_jh_j .
+\]
+At every optimal factor, the exact sharp exponent of $\Phi_\rho$ for any maximum-rank optimal slack is $2^H$.
+
+Let $L$ denote the number of consecutive enabled groups starting at group one. If $L=0$, all feasible factors are optimal. If $L\ge1$, the exact sharp feasible-objective exponent is $2^L$.
+\end{theorem}
+\begin{proof}
+The objective is nonnegative. It vanishes when only anchors are nonzero; if its value is zero, the connectors vanish successively by \eqref{chain}, and so do all witnesses. The same argument using a zero row and column of a PSD matrix gives uniqueness in the SDP without any rank restriction.
+
+For primal Slater choose all nonanchor diagonal entries equal to $\epsilon>0$, anchor Gram block $I_r$, and only the required offdiagonal entries $X_{y_j,q_1}=\epsilon$ for $j<d$. This matrix satisfies the equations. Its Schur complement against the positive nonanchor diagonal block has first anchor entry $1-(d-1)\epsilon$ and remaining anchor entries one, hence is positive definite for small $\epsilon$. For dual Slater, write each link as $X_{y_{j+1},y_{j+1}}-X_{y_j,q_1}=0$, add it with positive coefficient to the objective matrix, and add each witness diagonal equation $X_{w_{ja},w_{ja}}-X_{y_j,y_j}=0$ with small positive coefficient. Choose their sum in each group less than the available positive connector diagonal. This gives strictly positive nonanchor diagonals with cross terms only between connectors and $q_1$. A sufficiently large positive anchor diagonal, obtained by the free constraint multipliers, makes the Schur complement positive. Dual signs can be absorbed into the free multipliers. The zero multiplier also gives a feasible dual slack with value zero, so the displayed optimum and strong duality are attained.
+
+We verify the facial-reduction degree allowing arbitrary certificates, not only the chain of coordinate-exposing ones. A certificate of the optimal system is a linear combination of the constraint matrices and the objective matrix, whose compression to the current subspace is PSD and whose pairing with the optimum is zero. Since the optimum is identity on the anchor subspace, the compressed certificate annihilates every anchor direction. Suppose the current subspace contains the anchors and all groups $j,\ldots,d$. Every link coefficient with predecessor $y_l$ in these groups vanishes: its cross entry with $q_1$ occurs only in that link, and the compressed matrix annihilates $q_1$. In each group $l>j$, there is consequently no link diagonal term and no objective diagonal term. The witness diagonal differences and witness offdiagonal matrices contribute zero trace on that entire group. The PSD compression has nonnegative diagonal entries; zero trace makes them all zero. Thus each coordinate vector in groups $j+1,\ldots,d$ belongs to the kernel of the full compressed certificate. Induction from the initial full space shows after $j$ steps all these groups survive, even if the current subspace has additional non-coordinate directions. At least $d$ steps are necessary.
+
+Conversely, the objective matrix plus a sufficiently small positive combination of the witness diagonal differences exposes group one in a single step. Having removed groups one through $j-1$, the preceding link reduces to the connector diagonal in group $j$; adding small positive witness diagonal differences exposes precisely group $j$. This gives $d$ steps. In the initial full space the first-certificate argument also proves every optimal dual slack is supported in group one. The exposing certificate for group one uses the objective coefficient one and only zero-right-hand-side constraints, so it is an optimal dual slack of full group-one rank. This proves the maximum-rank assertion.
+
+Fix such a slack and write $\delta=\sqrt{\Phi_\rho(Y)}$. All equality residuals are $O(\delta)$, and every row in group one has norm $O(\delta)$. These estimates hold uniformly in a neighborhood of any fixed optimal factor (constants may depend on the instance and penalty). For a disabled group $j$, let $W_j$ denote the matrix of its witnesses and let $W_j^\perp$ denote its rowwise projection onto the orthogonal complement of the anchor row space. Since $QQ^\top$ is uniformly invertible and $W_jQ^\top=O(\delta)$, their Gram matrices differ by $O(\delta^2)$. The witness Gram constraints therefore give
+\[
+ \left\|W_j^\perp(W_j^\perp)^\top-\|y_j\|^2I_{k_j}\right\|_{\rm op}
+ \le C\delta .
+\]
+But $W_j^\perp$ has rank at most $p-r<k_j$. Testing a unit null vector of its Gram matrix gives $\|y_j\|^2\le C\delta$. Independently, \eqref{chain} gives
+\[
+ \|y_j\|^2\le C(\|y_{j-1}\|+\delta),\qquad j\ge2 ,
+\]
+using the bounded anchor norm. Induction from group one gives
+\[
+ \|y_j\|\le C_j\delta^{\,1/2^{h_j-1}} .
+\]
+An enabled step halves the previous exponent; a disabled step gives exponent $1/2$, no weaker than the chain bound. For $j\ge2$ all $h_j\ge2$, so $\|w_{ja}\|^2\le\|y_j\|^2+C\delta$ implies the same bound for witnesses. For group one the slack already bounds all rows. Using the anchor polar estimate proves
+\[
+ \dist(Y,\mathcal Y_*)\le C\delta^{1/2^{H-1}}
+       =C\Phi_\rho(Y)^{1/2^H}.
+\]
+
+When $p=r$, every group is disabled and $H=2$. For sharpness take only the terminal connector $y_d=tq_1$, with all witnesses and other connectors zero, and a fixed orthonormal anchor frame. There is no outgoing terminal link; the preceding link and terminal witness equations have residual of order $t^2$. The group-one slack is zero, so $\Phi_\rho=\Theta(t^4)$ and $\dist=\Theta(t)$. Feasibility forces every group zero. This proves the assertions at width $p=r$. For the remaining sharpness constructions take $p>r$.
+
+To prove sharpness, rotate coordinates so the reference anchors are $e_1,\ldots,e_r$. The recursion defining $H$ has two types of maximizing segments: the initial segment starting at index one (with group one's status ignored) and continuing through enabled groups until the next disabled group or the end; and a segment starting at a disabled index $j\ge2$ followed by $R$ enabled groups. For the initial segment ending at $L_0$, choose
+\[
+ y_{L_0}=t e_{r+1},\qquad
+ y_i=t^{2^{L_0-i}} e_1\quad(1\le i<L_0)
+\]
+and all later connectors zero. For each enabled group choose its witnesses as $\|y_i\|$ times any $k_i$ orthonormal vectors in the anchor complement. If group one is disabled, set its witnesses zero instead. The chain is exact, because the last connector is perpendicular to $q_1$. The only possible residual is in the disabled group one and is of order $\|y_1\|^2$, so its squared contribution is of higher order than the positive group-one slack term. Thus $\Phi_\rho=\Theta(t^{2^{L_0}})$ and $\dist=\Theta(t)$.
+
+For a segment starting at disabled $j\ge2$ and ending at $L_0=j+R$, choose the same powers on $j,\ldots,L_0$ with the terminal connector along $e_{r+1}$; all connectors outside this segment are zero. Choose enabled witnesses as before and set the initial disabled group's witnesses to zero. Now group-one slack is zero, and the link immediately before $j$ and the witness equations in group $j$ have residual of order $\|y_j\|^2=t^{2^{R+1}}$. All other residuals vanish. It follows that $\Phi_\rho=\Theta(t^{2^{R+2}})$ and $\dist=\Theta(t)$. The initial segment contributes $L_0$ to $H$ and a reset segment contributes $R+2$. Taking a maximizing segment proves the claimed sharp power.
+
+Finally, on feasible factors every disabled group has zero connector and zero witnesses by the rank obstruction, now exact rather than approximate. The first disabled group therefore forces every later group zero through the chain. If it is group one, all feasible factors are optimal. Otherwise let $L\ge1$ be the enabled prefix length, with $L=d$ if every group is enabled. Feasibility gives $\|y_j\|^2\le \|y_{j-1}\|$ and every witness has the same norm as its connector. Thus $\dist\le C f^{1/2^L}$. The initial-segment curve ending at $L$, with exact enabled witnesses and zero later connector rows, is feasible and has $f=t^{2^L}$ and distance $\Theta(t)$. This proves sharp feasible growth.
+\end{proof}
+
+\begin{corollary}
+Nondecreasing thresholds $k_j$ give the exact augmented exponent $2^{\max(2,L)}$, where $L$ is the enabled prefix length. By choosing $k_1=k_2=1$ and nondecreasing remaining thresholds, any finite nondecreasing staircase of prescribed dyadic exponents from $4$ to $2^d$ at chosen integer overparameterization widths can be realized, allowing skipped levels.
+
+Without monotone thresholds, at any fixed width, one may have sharp feasible exponent $2$ and sharp augmented exponent $2^d$ for arbitrary $d\ge2$.
+\end{corollary}
+\begin{proof}
+For sorted thresholds, all disabled groups follow the enabled prefix, so all reset segments contribute just two; the initial segment contributes $L$ if $L\ge1$, or one if the prefix is empty. The recursion gives the displayed result. Assign thresholds for groups $3,\ldots,d$ at the desired transitions, repeating thresholds to skip levels. For the last claim choose group one enabled, group two disabled, and every later group enabled. Then $L=1$ while the reset segment starting at group two has length contribution $d$.
+\end{proof}
+In the second assertion, the feasible and augmented powers differ exponentially even with both convex Slater conditions and unique optimum. These constructions do not assert LICQ for the factor equations; several witness equations have zero derivative at the optimum.
+
+\section{Non-dyadic exact powers for all widths}
+Fix $m\ge2$. Introduce nonanchor rows $y_1,\ldots,y_m$ and write $y_0=q_1$. The second SDP has objective $f(Y)=\|y_m\|^2$, anchor Gram block $I_r$, and equalities
+\begin{equation}\label{logchain}
+ \|y_j\|^2=\langle y_{j-1},y_{j+1}\rangle,\qquad
+ 1\le j<m.
+\end{equation}
+In this family the equalities impose a discrete log-convex inequality on row norms. This changes the exact powers, although the singularity degree remains the usual facial-chain length.
+
+\begin{theorem}\label{powers}
+The SDP \eqref{logchain} has primal and dual Slater conditions, unique rank-$r$ optimum with attained strong duality, singularity degree $m$ and maximum optimal slack rank one, supported on the final row $y_m$.
+
+For every width $p\ge r$, its exact sharp feasible-objective exponent is $2m$. More generally, for every $s>0$ and $\rho>0$ the penalty objective
+\[
+ \Psi_s(Y)=\|y_m\|^2+\rho\|g(Y)\|^s
+\]
+has exact sharp growth exponent
+\[
+ \boxed{\ \max\{2m,\ 2s(m-1)\}\ }.
+\]
+This also gives the standard augmented-Lagrangian exponent $4(m-1)$ at every factor width and for every maximum-rank optimal slack.
+\end{theorem}
+\begin{proof}
+The optimum characterization follows as before, now backwards: $y_m=0$ forces the row $y_{m-1}=0$ by \eqref{logchain}, and then every earlier nonanchor row. In the SDP this follows from vanishing PSD rows and columns. Zero dual multiplier gives slack $e_me_m^\top$ (where $e_m$ is the coordinate of the final nonanchor), hence strong duality is attained.
+
+For primal Slater let $X_{jj}=\epsilon^{j(m-j)}$ for $0\le j\le m$, where index zero is the first anchor, and give other anchors unit diagonal. Set $X_{j-1,j+1}=X_{jj}$ for $1\le j<m$, symmetric, with other offdiagonals zero. This satisfies \eqref{logchain}. Diagonal normalization gives every specified offdiagonal magnitude $\epsilon$, since
+\[
+ j(m-j)-\tfrac12\big[(j-1)(m-j+1)+(j+1)(m-j-1)\big]=1.
+\]
+Each row meets at most two such entries, and for $\epsilon<1/2$ this is strictly diagonally dominant with positive diagonal, hence positive definite. For dual Slater choose coefficients $\epsilon^{j(m-j)}$ on link matrices $X_{jj}-X_{j-1,j+1}$ and add positive unit anchor diagonals to the objective matrix. Its diagonal is the same, with normalized offdiagonal entries $-\epsilon/2$, hence it too is positive definite.
+
+A first facial certificate has the form of a linear combination of these link matrices, objective, and anchor constraints. Positivity and zero pairing with optimum imply it annihilates all anchors. The cross entry between $q_1$ and $y_2$ is from link one only, so its coefficient vanishes. This makes the $y_1$ diagonal zero, forcing its entire row and column zero by positivity, which removes the coefficient of link two through its cross between $y_1$ and $y_3$. Induction kills every link coefficient; only the final objective diagonal remains. For arbitrary subsequent facial chains, suppose the current subspace still contains the anchor directions and $y_1,\ldots,y_j$. Compression to this span gives exactly the same induction for links one through $j-1$: at each step the next cross term has both coordinate vectors present. Consequently $y_1,\ldots,y_{j-1}$ have zero diagonal, hence lie in the kernel of the full PSD compression. They must survive the next reduction. Induction proves at least $m$ reductions; conversely, remove $y_m$ by objective, then each preceding row by its link with the already removed successor. These give $m$ steps. The initial certificate result implies maximum optimal slack rank one.
+
+For feasible factors write $a_j=\|y_j\|$, $a_0=1$. By Cauchy--Schwarz, $a_j^2\le a_{j-1}a_{j+1}$. If $a_m=0$ then all interior terms vanish. Otherwise divide each $a_j$ by $a_m^{j/m}$. This gives a nonnegative sequence with endpoints one satisfying the same log-convex inequalities. Its maximum cannot exceed one: an interior maximum above one forces both neighbors equal to the maximum, and propagation reaches a boundary. Thus $a_j\le a_m^{j/m}$, and near optimum the largest possible order is $a_m^{1/m}$. This gives $\dist\le C f^{1/(2m)}$. The explicit aligned feasible curve
+\[
+ y_j=t^j q_1,\qquad 1\le j\le m
+\]
+with fixed anchor frame has objective $t^{2m}$ and distance $\Theta(t)$, proving sharpness at every width $p\ge r$.
+
+For the penalty bound put $P=\Psi_s(Y)>0$ and $D=\max\{2m,2s(m-1)\}$. Locally $P\le1$, $a_m\le P^{1/2}$, $a_0$ bounded and link residuals bounded by $CP^{1/s}$. Let
+\[
+ b_j=a_j/P^{j/D},\qquad 0\le j\le m .
+\]
+The endpoints are uniformly bounded, as $D\ge2m$. Each internal link implies
+\[
+ b_j^2\le b_{j-1}b_{j+1}+C P^{1/s-2j/D}
+           \le b_{j-1}b_{j+1}+C ,
+\]
+since $D\ge2s(m-1)$. These nonnegative $b_j$ are uniformly bounded. If their maxima went to infinity, divide each sequence by its maximum and pass to a convergent subsequence in $[0,1]^{m+1}$. The limit would have zero endpoints, maximum one and satisfy the exact log-convex inequalities. Starting from the zero endpoint forces every interior coordinate zero, a contradiction. Consequently $a_j\le CP^{j/D}$ for each $j$. The anchor polar correction is $O(P^{1/s})=O(P^{1/D})$. We obtain
+\[
+ \dist(Y,\mathcal Y_*)\le C P^{1/D},
+\]
+as required.
+
+For sharpness, the aligned feasible curve above gives $\Psi_s=t^{2m}$. A second curve retains $y_j=t^j q_1$ for $j<m$ but sets $y_m=0$. Its only violated equality is the last link $j=m-1$, whose residual equals $t^{2(m-1)}$. Hence $\Psi_s=\rho t^{2s(m-1)}$, with distance $\Theta(t)$. Taking the curve corresponding to the larger exponent proves exact sharpness. A maximum-rank optimal slack simply multiplies $\|y_m\|^2$ by a positive constant, so changing this coefficient and the positive penalty weight has no effect on the exponent.
+\end{proof}
+For $m=4$ the sharp augmented exponent is twelve, not sixteen; for $m=6$ it is twenty, not sixty-four. These examples do not contradict the general dyadic guarantee: a smaller sharp exponent is a stronger local growth bound. The primal residual $|f|+\|g\|$ has sharp exponent $2m$ by the case $s=1$, whereas the augmented-Lagrangian gap has exponent $4(m-1)$. This explains why transferring a guaranteed bound between residuals need not preserve sharpness.
+
+\section{Scope}
+Both families impose explicit linear SDP constraints, have unique maximum-rank optimum, satisfy primal and dual Slater, and have exactly the stated optimal-system facial-reduction degree. Their matching curves and lower bounds establish local sharpness at every optimal factor in the specified widths. The first family also includes the no-extra-column endpoint $p=r$, where feasible factors are all optimal and augmented growth is quartic. The second family's exponents are independent of the factor width. We do not characterize the exponents of arbitrary SDPs, assert LICQ, or infer algorithmic convergence rates. We credit Ding's dimension-dependent examples and previous singularity-degree error bounds. Recent and older literature searches and the canonical research catalog revealed no exact match for these two constructions; external priority and expert review remain provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Ding} L. Ding, \emph{Growth and Error Bounds for Overparameterized Burer--Monteiro Formulations of Semidefinite Programs}, arXiv:2612.00572v1 (2026), Section 4.4, Propositions 21--22. \url{https://arxiv.org/abs/2612.00572v1}
+\bibitem{Sturm} J. F. Sturm, \emph{Error bounds for linear matrix inequalities}, SIAM J. Optim. 10 (2000), 1228--1248.
+\bibitem{SWW} S. Sremac, H. J. Woerdeman and H. Wolkowicz, \emph{Error Bounds and Singularity Degree in Semidefinite Programming}, arXiv:1908.04357. \url{https://arxiv.org/abs/1908.04357}
+\bibitem{DW} D. Drusvyatskiy and H. Wolkowicz, \emph{The many faces of degeneracy in conic optimization}, Foundations and Trends in Optimization 3 (2017), 77--170.
+\end{thebibliography}
+\end{document}

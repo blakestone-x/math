@@ -1,0 +1,9 @@
+# Verification and scope
+
+The exact 10,100-byte proof was independently cold-audited by three mathematical reviewers plus the research lead: all passed. They explicitly checked the algebraic rational-torus counting and projective pushforward, centralizer reciprocal weights, both Hall cases, arithmetic kernel and small q exceptions. The elementary central C3 closure was independently reconstructed by two reviewers. Corrected the projective SU3(2) group order to 72 (its simply connected cover has order 216). Prior ingredients: Steinberg/Kawanaka rational torus and unipotent count, rational Weyl-torus formula, Isaacs–Ladisch Hall criterion and solvable case, Frobenius roots, previous rank-one manuscript linked in TeX.
+
+Actual deterministic Python diagnostic ran and passed: 1,207 prime-power/linear-unitary arithmetic cases through q=4096, excluding solvable SU3(2); 134,928 enumerated matrices in SL3 and SU3 for q=2,3,4; counts divided by center verified, identity class exactly 1; all six exact integer divisor max-flows saturated. The checker enumerates determinant-one columns or orthonormal Hermitian columns with determinant-one completion, computes projective orders by exact field matrix powers, and verifies the specified inequalities. It is a diagnostic, not an assertion that finite testing establishes the general proof.
+
+Source status and novelty: direct arXiv:2002.11455v18, official December 2026 Kourovka update, Formal Conjectures issue 13336 (preprint challenge only), prior rank-one structural proof explicitly excludes PSU3. Relevant category tree and current main inspected, rolling recent 90-day plus older targeted literature and proof-registry queries found no matching all-parameter A2 semisimple-mixture proof. External priority and peer review provisional. No unrestricted general-group claim. No Lean certification.
+
+Root final manuscript two clean compilation passes, 5-page PDF rendered and inspected, no layout defects.
