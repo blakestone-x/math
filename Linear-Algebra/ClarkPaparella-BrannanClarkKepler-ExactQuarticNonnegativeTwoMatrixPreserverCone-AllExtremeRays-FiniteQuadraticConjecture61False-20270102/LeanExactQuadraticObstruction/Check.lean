@@ -1,0 +1,20 @@
+import Boundary
+#print axioms Quartic.arc_mem
+#print axioms Quartic.arc_down_not_mem
+#print axioms Quartic.quadArcPoly_eval
+#print axioms Quartic.quadArcPoly_expanded
+#print axioms Quartic.quadArcPoly_zero
+#print axioms Quartic.quadArcPoly_zero_eval
+#print axioms Quartic.quad_sign_eventual
+#print axioms Quartic.avoid_quadratics
+#print axioms Quartic.no_finite_quadratic_section
+#print axioms Quartic.restrictQuad_eq
+#print axioms Quartic.no_finite_quadratic_description
+#print axioms Quartic.small_exponent
+#print axioms Quartic.fullEval_add
+#print axioms Quartic.monomial_quadratic_rep
+#print axioms Quartic.polynomial_quadratic_rep
+#print axioms Quartic.no_finite_polynomial_description
+#print axioms Quartic.arc_frontier
+#print axioms Quartic.no_finite_quadratic_boundary_cover
+#print axioms Quartic.no_nonzero_quadratic_boundary_cover
