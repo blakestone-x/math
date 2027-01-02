@@ -1,5 +1,10 @@
 # Ranked research programs worth reading first
 
+## Kelvin verified frontier completion — January 2, 2027, 07:56 UTC
+
+- **#1364 | [Exact complete nonreduced central-fiber diagram](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Universal-Complete-Nonreduced-Order-Trace-Ring-Coefficient-Center-Trace-Center-Diagram/paper.pdf)** — arbitrary full order, trace-ring, coefficient-center and actual trace-center fibers, all maps and polynomial laws, over arbitrary fields and specified finite closed residue. Exact polynomial feasibility and domain witnesses with variable center. No fixed-center or higher-thickening claim.
+- **#1389 | [Cyclic cubic normalizations with arbitrary exact CM defect](Algebra/Kelvin-Maithani-Singh-Sridhar-Question25-Cyclic-Prime-Degree-Normalization-All-Odd-Characteristics-SNC-20270102/Cyclic-Cubic-Unbounded-CM-Defect-Exact-Betti-Square-Zero-Fiber/paper.pdf)** — degree-three field extension throughout, dimension 3r and depth 2r, complete Betti numbers, exponential exact square-zero closed fiber dimension 2+2^r. Stronger than the original full negative Q2.5 solution.
+
 ## Kelvin verified headline — January 2, 2027, 07:49 UTC
 
 - **#1389 | [MSS Question 2.5: exact all-prime resolution](Algebra/Kelvin-Maithani-Singh-Sridhar-Question25-Cyclic-Prime-Degree-Normalization-All-Odd-Characteristics-SNC-20270102/paper.pdf)** — cyclic degree-p normalizations over regular threefold bases need not be Cohen–Macaulay for every odd prime p; p=2 affirmative in the source. Cubic explicit resolution and depth two, plus positive SNC theorem. Precisely scoped counterexample to Proposition 0.2.23 in the public April 2024 *Enriques Surfaces I* draft; no claim on the unverified published edition. Independently audited, external review pending.

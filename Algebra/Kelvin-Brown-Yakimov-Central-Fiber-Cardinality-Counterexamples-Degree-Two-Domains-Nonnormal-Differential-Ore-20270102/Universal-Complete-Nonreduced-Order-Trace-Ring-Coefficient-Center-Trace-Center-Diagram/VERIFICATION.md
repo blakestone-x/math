@@ -5,3 +5,5 @@ Exact frozen proof note 18,344B FULL PASS independently by Jordan, Binary, Matro
 Primary inputs Amitsur generic division, Chenevier full polynomial coefficient formula 1.5, ordinary matrix basis solves and module elimination. Exact canonical arbitrary-field predecessor d450b73d8411b775d8cf4b9fcd72a1a58464ded2. Targeted recent/older prior searches found generic trace-ring invariant and CH algebra machinery, not exact simultaneous full diagram classification; external priority remains provisional. No claim arbitrary-field decision, fixed-center/class realization, or finite-type practical complexity.
 
 Final PDF compiled twice without warnings; all seven pages rendered and visually inspected.
+
+Final complete TeX independently checked in exact 25,819-byte durable source form (local copy has one additional terminal newline) by Jordan and Matroid: FULL PASS, no mathematical or scope edits required.
